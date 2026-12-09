@@ -1,0 +1,88 @@
+# Paediatric Training Solutions — Phase 1
+
+A local, standalone Next.js prototype for private review. It preserves the original logo, purple palette, website imagery and verified source content. It has no connection to the production website, Wix account, booking system, email delivery, analytics or CRM.
+
+## Run locally
+
+Requires Node.js 20.9 or later and npm. Developed and checked with Node.js 24 on Windows.
+
+```powershell
+cd D:\paediatric
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:3000. Stop the server with Ctrl+C.
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
+
+The dev and production servers use the same port; stop one before starting the other. If a restricted execution environment prevents Turbopack's local worker processes from starting, run the commands in an ordinary local terminal. No remote font service or runtime image host is required.
+
+## Pages and interactions
+
+- `/`: complete homepage, all eleven requested areas, including navigation and footer.
+- `/about-us`: founder biography using the source-provided image and original biography.
+- `/training`: all five featured courses plus the remaining sixteen verified catalogue subjects.
+- `/medication-management`: complete course detail, learning outcomes, topics, participants, practical learning and conditional assessment/authorisation information.
+- `/training/anaphylaxis`, `/training/epilepsy-awareness`, `/training/enteral-feeding`, `/training/asthma-awareness`: explicitly labelled course previews. No invented clinical descriptions.
+- Consultancy and contact navigation lead to working homepage sections. Other catalogue subjects lead to the enquiry section with clear enquiry labels.
+
+The form validates required fields and email format, focuses the first invalid field, and displays an explicit demonstration state. It makes no submission request, stores no data and clears input after a valid demonstration. Use sample details. The email links open the user's email client; they do not send anything automatically.
+
+The prototype includes `noindex, nofollow` metadata. This is an indexing preference, not authentication. Keep any future review hosting private.
+
+## Design and maintenance
+
+- Next.js App Router, TypeScript, Tailwind CSS 4, Lucide and a small Motion reveal component.
+- Semantic native components are sufficient for this scope; no additional shadcn component dependency was needed.
+- `src/data/content.ts`: business content, course catalogue and medication detail, separate from presentation.
+- `src/components/`: header/mobile navigation, buttons, page sections, form, reveal and footer.
+- `src/app/globals.css`: palette, typography, layout, component styling, breakpoints and reduced-motion rules.
+- `public/assets/`: original downloaded assets, without logo alteration or generated portraits.
+
+Purple `#7952A3`, soft lavender surfaces, sage and butter accents, dark plum text, Georgia display headings and system sans body text form the reusable design system. The homepage uses alternating editorial compositions, simple course cards and restrained borders. Responsive layouts were checked at 1440, 1024, 768, 390 and 375px.
+
+## Research and review
+
+- [Current website audit](docs/current-website-audit.md)
+- [Exact content inventory and source URLs](docs/content-inventory.md)
+- [Asset provenance](docs/asset-manifest.json)
+- [Design system](docs/design-system.md)
+- [Validation report](docs/validation.md)
+- [Phase 2 recommendations](docs/phase-2-recommendations.md)
+- [Screenshots](qa/screenshots/)
+
+Important source findings: the supplied `/contact-us` is a 404; the current site uses `/contact`. Direct retrieval of Medication Management returned a revised live page while the search index returned an older archive. The prototype uses the live page. Accreditation is individual to Caroline, not an organisation or course endorsement. Source imagery provenance needs owner confirmation before public launch.
+
+## Repeat browser checks
+
+Start the application first, then run:
+
+```powershell
+npm run qa:browser
+npm run qa:a11y
+```
+
+The scripts use the locally installed Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Adjust `executablePath` in the two scripts if Chrome is installed elsewhere. `QA_URL` can override the default local URL. Browser screenshots and results are written under `qa/`. The scripts verify responsive overflow, page routes, images, mobile menu/Escape, required-field and email validation, demonstration submission, cleared values and browser storage. Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on representative desktop/mobile pages. Automated checks do not replace a manual accessibility audit.
+
+## Google reviews setup
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), select a project with billing enabled, enable **Places API (New)**, and create an API key restricted to **Places API (New)**. This key is for server requests. If the deployment has dedicated static egress, apply an IP restriction for that egress. [Google API key security guidance](https://developers.google.com/maps/api-security-best-practices)
+2. Find and verify the Place ID for Caroline’s Paediatric Training Solutions Google Business Profile. Use the [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) and confirm the results open the intended listing.
+3. In the existing [Vercel project](https://vercel.com/outliersynapse-projects/paediatric-), open **Settings → Environment Variables**. Add `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` to **Production**. Add them to **Preview** only if preview deployments should also request billable reviews. For local testing, copy `.env.example` to `.env.local`, set both values and restart Next.js. Keep the values out of Git.
+4. Open **Deployments**, then redeploy the latest production deployment. Open `/api/google-reviews` on that deployment and check for HTTP 200. On the homepage, scroll to **Trusted by Professionals**, verify the listing’s rating and review count, and open the read and write links to confirm they point to the correct business. [Vercel environment variable settings](https://vercel.com/docs/environment-variables/managing-environment-variables)
+
+The homepage requests fresh data when the reviews section enters the viewport. The endpoint uses a narrow field mask, a five-second timeout and no persistent caching. It shares concurrent requests and allows up to five requests per visitor and 30 upstream calls per minute in each running Vercel instance. Configure Google Cloud API quotas for a project-wide cap. Review requests use the Place Details Enterprise + Atmosphere billing tier, and Google returns at most five reviews. [Place Details documentation](https://developers.google.com/maps/documentation/places/web-service/place-details)
+
+HTTP 503 with `not_configured` means the deployment is missing one or both settings. For `upstream_unavailable` (502), check the Google Cloud API, billing, key restrictions and Place ID. HTTP 429 means the application rate limit was reached. The homepage displays a status message when reviews are unavailable.
+
+Run `npm run test:reviews` with Node.js 24 for the mocked API tests. With the app running, `npm run qa:reviews` verifies the carousel at desktop, tablet and mobile widths with synthetic test data.
+
+## Dependency note
+
+The lockfile records the installed versions. `npm audit --omit=dev` returned zero production advisories. The full audit reported fourteen high-severity entries through one transitive **development-tooling** `picomatch` advisory, including dependent packages; the installed latest release had no patched version available at review time. The full reports are in `docs/dependency-audit.json` and `docs/production-dependency-audit.json`. Review and update tooling when an upstream patch becomes available; no incompatible downgrade was applied.

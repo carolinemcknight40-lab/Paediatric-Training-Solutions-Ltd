@@ -1,0 +1,91 @@
+.footer {
+  padding-top: clamp(18px, 3vw, 38px);
+  background: var(--polish-wash);
+  border-top: 1px solid var(--line);
+}
+.footer:not(:has(> .enquirySection)) { padding-top: 0; }
+.homeEnquiry { padding-block: clamp(16px, 2.4vw, 34px) 0; }
+.enquiry {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: center;
+  border-radius: 13px;
+  background: var(--polish-band);
+  box-shadow: 0 1px 0 #ffffff35 inset, 0 8px 24px #32134f24;
+  color: white;
+}
+.enquiryCopy { z-index: 1; padding: clamp(20px, 4vw, 47px); }
+.enquiryCopy h2 { max-width: 21ch; font-size: clamp(25px, 3.2vw, 42px); }
+.enquiryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 7px;
+  background: white;
+  color: var(--purple);
+  font-size: .9375rem;
+  font-weight: 650;
+  transition: background-color .18s ease;
+}
+.enquiryLink:hover { background: var(--lilac-accent); }
+.enquiryLink:focus-visible { outline-color: white; }
+.art { display: block; width: min(100%, 320px); height: auto; justify-self: end; align-self: end; }
+.lilacForm { fill: var(--lilac-accent); opacity: .2; }
+.lavenderForm { fill: var(--lilac-accent); opacity: .12; }
+.contours { fill: none; stroke: var(--lilac-accent); stroke-width: 1.1; opacity: .35; }
+.careIcon, .trainingIcon { fill: var(--purple-dark); stroke: var(--lilac-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pulse { fill: none; stroke: var(--lilac-accent); }
+.trainingIcon path { fill: none; stroke-width: 1.6; }
+.careMark { stroke: var(--lilac-accent); stroke-width: 2; }
+.careMark circle { fill: var(--purple-dark); }
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .9fr);
+  align-items: start;
+  gap: 15px clamp(14px, 4vw, 55px);
+  padding-block: 25px 17px;
+}
+.logo { display: block; width: 150px; height: auto; }
+.main > div:first-child > a:first-child { display: inline-block; }
+.main > div:first-child > p { margin: 3px 0; color: var(--ink); font-weight: 600; }
+.email { color: var(--purple); overflow-wrap: anywhere; }
+.main nav { display: flex; flex-direction: column; align-items: flex-start; }
+.main nav a { padding: 3px 0; }
+.main nav a, .email, .bottom, .accreditation p { font-size: .875rem; }
+.main nav a, .email, .bottom a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.main nav a:hover, .email:hover, .bottom a:hover { color: var(--purple); text-decoration-color: currentColor; }
+.accreditation { justify-self: end; text-align: right; }
+.accreditation img { display: block; width: 174px; height: auto; margin-left: auto; }
+.accreditation p { margin-top: 6px; }
+.providerBadges { display: flex; gap: 9px; flex-wrap: wrap; padding-bottom: 14px; }
+.providerBadges img { width: min(108px, 21vw); height: 64px; padding: 5px; border-radius: 6px; background: white; object-fit: contain; }
+.bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-block: 13px; border-top: 1px solid var(--line); }
+.bottom p { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-visible="true"] .careIcon { animation: settle 3.8s ease infinite both; }
+  .art[data-visible="true"] .trainingIcon { animation: settle 3.4s .3s ease infinite both; }
+  .art[data-visible="true"] .pulse { animation: trace 2.7s .35s ease infinite alternate both; }
+  @keyframes settle {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-9px); }
+  }
+  @keyframes trace {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+}
+@media (max-width: 640px) {
+  .enquiry { grid-template-columns: minmax(0, 1fr); }
+  .enquiryCopy { padding-right: min(23vw, 95px); }
+  .art { position: absolute; right: 0; bottom: 0; width: min(32%, 150px); opacity: .55; }
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .main nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+  .accreditation { justify-self: start; text-align: left; }
+  .accreditation img { margin-left: 0; }
+}

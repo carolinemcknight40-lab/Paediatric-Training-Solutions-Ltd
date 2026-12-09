@@ -1,0 +1,33 @@
+Paediatric Training Solutions — photo credits
+
+Caroline feedback revision
+The logo, company training demonstration, founder portrait, consultancy
+photographs, restored course artwork and accreditation marks come from the
+original Paediatric Training Solutions website. The repository's asset manifest
+records the original URLs. The restored photographs and artwork were converted
+to WebP and may be cropped to fit their frames.
+
+Archived credits for photographs used in the earlier redesign
+
+About Us
+“Paramedics in Training”, Scottish Government / Chris Gladis.
+https://commons.wikimedia.org/wiki/File:Paramedics_in_Training.jpg
+CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+Resized, converted to WebP and cropped to fit on the website.
+
+Clinical Consultancy
+“Matt Hancock talking to hospital staff”, Department of Health and Social Care.
+https://commons.wikimedia.org/wiki/File:Matt_Hancock_talking_to_hospital_staff.jpg
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Converted to WebP and cropped to fit on the website.
+
+Homepage training and About Us introductions
+UK clinical simulation exercise at RAF Alconbury.
+U.S. Air Force photographs by Tech. Sgt. Jessica Avallone.
+https://www.dvidshub.net/image/9304339/raf-alconbury-molesworth-firefighters-team-up-with-uk-paramedics-joint-training
+https://www.dvidshub.net/image/9304314/raf-alconbury-molesworth-firefighters-team-up-with-uk-paramedics-joint-training
+Public domain according to the publisher. Resized, converted to WebP and cropped to fit.
+
+These editorial photographs illustrate UK healthcare and simulation training.
+Their subjects are not presented as Paediatric Training Solutions staff or learners.
