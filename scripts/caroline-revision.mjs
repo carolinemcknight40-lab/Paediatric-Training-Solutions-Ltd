@@ -40,20 +40,26 @@ try {
       const [navBox, headingBox] = await Promise.all([header.boundingBox(), heading.boundingBox()]);
       assert.ok(navBox.y + navBox.height <= headingBox.y + 1, `${route} header overlap at ${width}`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${route} overflow`);
+      await expect(page.locator("footer #training-enquiry-heading")).toHaveCount(1);
       if (route === "/") {
         await expect(page.locator("main h2")).toHaveText([
           "How we can help",
-          "Explore Our Training",
-          "Caroline McKnight",
+          "Registered Nurse (Child)",
+          "Practical competency",
+          "Tailored to your team",
+          "Flexible delivery",
+          "Building confidence. Enhancing care.",
+          "Clinical Consultancy",
+          "Our Values",
+          /The Difference\s*Our Expertise\s*Makes/,
           "Clinical Competency Assessments",
           "Train-the-Trainer",
           "Bespoke Training",
+          "Caroline McKnight",
           "Discover how we can support your organisation",
-          "Client Testimonials & Google Reviews",
-          "Discuss your training or consultancy needs",
+          "Trusted by Professionals",
           "Contact Us",
         ]);
-        await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(0);
         const training = page.locator("#training");
         await expect(training.getByRole("heading", { level: 3 })).toHaveText([
           "Complex care and clinical procedures",
@@ -72,8 +78,6 @@ try {
           const overlapY = Math.min(tile.y + tile.height, callToAction.y + callToAction.height) - Math.max(tile.y, callToAction.y);
           assert.ok(overlapX <= 1 || overlapY <= 1, "Training CTA must clear every category at " + width + "px");
         }
-      } else {
-        await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(1);
       }
       if (pages.includes(route) || width === 390 || width === 1440) {
         for (const image of await page.locator("main img, footer img").all()) {

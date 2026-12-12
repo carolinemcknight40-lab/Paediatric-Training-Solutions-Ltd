@@ -14,8 +14,9 @@ export const serviceIllustrations = {
   bespoke: { src: `${directory}/complex-care-workshop.webp`, alt: "Illustration of a small group in a complex care workshop" },
 } satisfies Record<string, Illustration>;
 
+export const heroIllustration: Illustration = { src: `${directory}/specialist-complex-care-education.webp`, alt: "Illustration of a classroom discussion about specialist complex care" };
+
 export const categoryIllustrations: Partial<Record<string, Illustration>> = {
-  "complex-care": { src: `${directory}/specialist-complex-care-education.webp`, alt: "Illustration of a classroom discussion about specialist complex care" },
   "medication-safety": { src: `${directory}/floor-emergency-response.webp`, alt: "Illustration of a group discussing emergency response beside a training mannequin" },
   communication: { src: `${directory}/inclusive-healthcare-education.webp`, alt: "Illustration of a presentation on inclusive healthcare education" },
 };

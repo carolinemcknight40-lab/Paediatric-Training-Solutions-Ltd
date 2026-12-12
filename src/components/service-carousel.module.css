@@ -25,7 +25,7 @@
   min-height: 250px;
   aspect-ratio: 1.32;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: 14px;
   background: var(--purple-dark);
   color: white;
 }
@@ -57,7 +57,7 @@
 }
 .tileContent h3 {
   max-width: 16ch;
-  font: 750 clamp(20px, 2vw, 28px)/1.12 var(--heading-font);
+  font: 600 clamp(20px, 2vw, 28px)/1.12 var(--heading-font);
   letter-spacing: -.027em;
   color: white;
 }

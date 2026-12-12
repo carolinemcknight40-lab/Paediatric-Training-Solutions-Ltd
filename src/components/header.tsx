@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Mail, Menu, ShieldCheck, Users, X } from "lucide-react";
 import { navigation } from "@/data/content";
 import styles from "./header.module.css";
-import masthead from "./masthead.module.css";
 
 const panels = {
   "/training": [
@@ -47,8 +46,7 @@ export function Header() {
     };
   }, []);
   return (
-    <header ref={root} className={pathname === "/" ? styles.header + " " + masthead.surface : styles.header}
-      data-home={pathname === "/"}
+    <header ref={root} className={styles.header}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
         if (event.key !== "Escape") return;
@@ -57,9 +55,9 @@ export function Header() {
           setActive("");
         } else if (open) { toggle.current?.focus(); close(); }
       }}>
-      <div className={`container ${styles.bar}`}>
+      <div className={styles.pill}>
         <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
-          <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="144px" priority className={styles.logo}/>
+          <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="132px" priority className={styles.logo}/>
         </Link>
         <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
           {navigation.map(({label, href}, i) => {

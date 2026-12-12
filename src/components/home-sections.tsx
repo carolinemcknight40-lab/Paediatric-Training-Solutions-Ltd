@@ -88,8 +88,10 @@ export function Testimonials() {
       <div className="container">
         <div className="testimonial-heading">
           <div>
-            <h2>Client Testimonials &amp; Google Reviews</h2>
+            <Eyebrow>Real experiences. Meaningful impact.</Eyebrow>
+            <h2>Trusted by <em>Professionals</em></h2>
           </div>
+          <p>Google reviews</p>
         </div>
         <GoogleReviewCarousel />
       </div>

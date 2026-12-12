@@ -6,8 +6,9 @@
 }
 .split p:not(:global(.eyebrow)) { max-width: 58ch; margin: 10px 0; }
 .band {
-  padding-block: var(--section-space);
-  background: var(--polish-wash);
+  padding-block: clamp(36px, 6vw, 82px);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
 }
 .cards {
   display: grid;

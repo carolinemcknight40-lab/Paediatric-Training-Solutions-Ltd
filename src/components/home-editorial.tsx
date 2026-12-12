@@ -1,32 +1,119 @@
 import Image from "next/image";
 import { trainingCategories } from "@/data/training-categories";
-import { serviceIllustrations } from "@/data/illustrations";
+import { heroIllustration, serviceIllustrations } from "@/data/illustrations";
 import { ServiceCarousel, type ServiceItem } from "./service-carousel";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
-import masthead from "./masthead.module.css";
+import { ArrowDown, ArrowUpRight, BookOpen, Check, ClipboardCheck, Monitor, ShieldCheck, Stethoscope } from "lucide-react";
+import { consultancyDescription, consultancyServices, expertise, heroDescription } from "@/data/content";
+import { catalogue } from "@/data/catalogue";
 
 export function Hero() {
   return (
-    <section className={styles.hero + " " + masthead.surface} aria-labelledby="hero-heading">
-      <div className={`container ${styles.feature}`}>
-        <Reveal className={styles.heroIntro}>
-          <Eyebrow>Specialist nurse-led expertise</Eyebrow>
-          <h1 id="hero-heading">Specialist clinical training &amp; healthcare consultancy</h1>
-          <p>Practical clinical education, competency assessment and consultancy for children’s and adults’ services across the UK.</p>
-          <div className={styles.actions}>
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <Eyebrow>
+            <span className="eyebrow-line" />
+            Specialist nurse-led expertise
+          </Eyebrow>
+          <h1 id="hero-heading">
+            Clinical Training <span className="ampersand">&</span>
+            <br />
+            <em>Healthcare</em>
+            <br />
+            <em>Consultancy</em>
+          </h1>
+          <p className="hero-description">{heroDescription}</p>
+          <div className="hero-actions">
             <ButtonLink href="/training">Explore Training</ButtonLink>
-            <ButtonLink href="/clinical-consultancy" secondary>Explore Consultancy</ButtonLink>
+            <ButtonLink href="/clinical-consultancy" secondary>
+              Explore Consultancy
+            </ButtonLink>
           </div>
-        </Reveal>
-        <div className={styles.credibilityStrip}>
-          <div className={styles.stripExperience}><strong>28+</strong> <span>years in nursing and clinical leadership</span></div>
-          <Link href="/about-us#caroline" className={styles.stripLink}>Meet Caroline McKnight <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <div className="hero-footnote">
+            <ShieldCheck size={17} aria-hidden="true" />
+            <span>
+              Children’s & adult services <span className="divider-dot">·</span>{" "}
+              Across the UK
+            </span>
+          </div>
         </div>
-        <ServiceCarousel items={serviceItems} />
+        <div className="hero-visual">
+          <div className="hero-image">
+            <Image
+              src={heroIllustration.src}
+              alt={heroIllustration.alt}
+              fill
+              sizes="(max-width: 767px) 100vw, 56vw"
+              priority
+            />
+          </div>
+          <div className={styles.heroDisclosure}>AI-generated illustration</div>
+          <div className="experience-note">
+            <span className="experience-icon">
+              <Stethoscope size={28} strokeWidth={1.4} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>28+ years</strong>
+              <p>of nursing & clinical leadership</p>
+            </div>
+            <span className="note-line" />
+          </div>
+        </div>
+      </div>
+      <div className={`container ${styles.carouselShell}`}><ServiceCarousel items={serviceItems} /></div>
+      <div className="container hero-bottom">
+        <p>Supporting the people who care for others.</p>
+        <a href="#training" aria-label="Discover our clinical training">
+          Discover our expertise
+          <ArrowDown size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function TrustSection() {
+  const items = [
+    {
+      icon: Stethoscope,
+      title: "Registered Nurse (Child)",
+      text: "Senior clinical leadership",
+    },
+    {
+      icon: ClipboardCheck,
+      title: "Practical competency",
+      text: "Assessment where appropriate",
+    },
+    {
+      icon: BookOpen,
+      title: "Tailored to your team",
+      text: "Training for organisations",
+    },
+    {
+      icon: Monitor,
+      title: "Flexible delivery",
+      text: "Face-to-face & online",
+    },
+  ];
+  return (
+    <section
+      className="trust-section"
+      aria-label="Clinical experience and training approach"
+    >
+      <div className="container trust-grid">
+        {items.map(({ icon: Icon, title, text }) => (
+          <div className="trust-item" key={title}>
+            <Icon size={27} strokeWidth={1.35} aria-hidden="true" />
+            <div>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -61,17 +148,77 @@ export function ClinicalCredibility() {
 export function TrainingOverview() {
   return (
     <section id="training" className={`section ${styles.training}`} aria-labelledby="training-heading">
-      <div className="container">
-        <Reveal className={styles.trainingPanel}>
-          <div className={styles.trainingIntro}>
-            <h2 id="training-heading">Explore Our Training</h2>
-            <p>Explore nurse-led training for teams across healthcare, education and social care.</p>
-          </div>
-          <ul className={styles.subjects}>
-            {trainingCategories.map(({ id, title }) => <li key={id}><h3><Link href={"/training#" + id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></Link></h3></li>)}
-          </ul>
-          <div className={styles.trainingAction}><ButtonLink href="/training">Explore All Training Courses</ButtonLink></div>
-        </Reveal>
+      <Reveal className={`container ${styles.trainingPanel}`}>
+        <div className={styles.trainingIntro}>
+          <Eyebrow>Specialist Clinical Training</Eyebrow>
+          <h2 id="training-heading">Building confidence. <em>Enhancing care.</em></h2>
+          <p>Explore our comprehensive range of nurse-led clinical training courses designed to develop knowledge, practical skills and confidence in delivering care.</p>
+          <p className={styles.courseCount}><strong>{catalogue.length}</strong> Specialist training courses</p>
+          <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
+        </div>
+        <ul className={styles.subjects}>
+          {trainingCategories.map(({ id, title }) => (
+            <li key={id}><h3><Link href={"/training#" + id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></Link></h3></li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
+
+export function ConsultancyOverview() {
+  return (
+    <section className="consultancy-section" aria-labelledby="consultancy-overview-heading">
+      <Reveal className="container consultancy-grid">
+        <div className="consultancy-copy">
+          <Eyebrow>Clarity. Confidence. Clinical leadership.</Eyebrow>
+          <h2 id="consultancy-overview-heading">Clinical <em>Consultancy</em></h2>
+          <p>{consultancyDescription}</p>
+          <ButtonLink href="/clinical-consultancy" light>Explore Consultancy</ButtonLink>
+        </div>
+        <ul className="service-list">
+          {consultancyServices.map((item, index) => (
+            <li key={item}><span>0{index + 1}</span>{item}</li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
+
+export function ExpertiseSection() {
+  return (
+    <section className="expertise-section">
+      <div className="container expertise-grid">
+        <div>
+          <Eyebrow>Beyond the classroom</Eyebrow>
+          <h2>
+            The Difference
+            <br />
+            Our <em>Expertise</em>
+            <br />
+            Makes
+          </h2>
+          <div className="expertise-rule" />
+          <p>
+            Drawing on over 28 years of nursing experience and senior clinical
+            leadership, we deliver bespoke, evidence-informed training tailored
+            to the needs of each organisation, its workforce and the people they
+            support.
+          </p>
+        </div>
+        <div className="expertise-list">
+          {expertise.map((item, i) => (
+            <article key={item.title}>
+              <span className="expertise-index">0{i + 1}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <Check size={20} aria-hidden="true" />
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

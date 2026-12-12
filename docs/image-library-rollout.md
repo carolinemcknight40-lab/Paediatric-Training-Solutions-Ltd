@@ -8,7 +8,7 @@ The original archive’s `READ_ME.txt` identifies folders 01–03 as the recomme
 | Homepage carousel · Clinical Competency Assessments | Tabletop paediatric assessment |
 | Homepage carousel · Train-the-Trainer | Clinical skills presentation |
 | Homepage carousel · Bespoke Training | Complex care workshop |
-| Training directory · Complex care and clinical procedures | Specialist complex care education |
+| Homepage hero | Specialist complex care education |
 | Training directory · Medication safety and emergency response | Floor emergency response |
 | Training directory · Communication, inclusion and transitions | Inclusive healthcare education |
 | Anaphylaxis Awareness (Benedict’s Law) | Anaphylaxis auto-injector |
