@@ -122,23 +122,37 @@ export function TrustSection() {
 export function ClinicalCredibility() {
   return (
     <section className={styles.leadership} aria-labelledby="leadership-heading">
-      <div className="container">
-        <Reveal className={styles.credibility}>
-          <div>
-            <Eyebrow>Meet Our Founder &amp; Clinical Director</Eyebrow>
-            <h2 id="leadership-heading">Caroline McKnight</h2>
-            <p className={styles.role}>Registered Nurse (Child) · Founder &amp; Clinical Director</p>
-          </div>
-          <div className={styles.years}>
-            <strong>28+</strong> <span>years in nursing and clinical leadership</span>
-          </div>
-          <div className={styles.bio}>
-            <p>Caroline draws on senior NHS and independent-sector experience as a Matron and Registered Manager and holds the Level 3 Award in Education and Training. A Basic Life Support Instructor, she leads clinical education, competency assessment and governance support and is individually accredited by C-CAF as a care consultant.</p>
-            <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
-          </div>
-          <div className={`editorial-photo ${styles.photo} ${styles.portrait}`}>
-            <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 52vw, (max-width: 1200px) 38vw, 420px" />
-          </div>
+      <div className={`container ${styles.credibility}`}>
+        <Reveal className={styles.intro}>
+          <Eyebrow>Meet Our Founder &amp; Clinical Director</Eyebrow>
+          <h2 id="leadership-heading">Caroline McKnight</h2>
+          <p className={styles.role}>Registered Nurse (Child)</p>
+          <p className={styles.bio}>Caroline leads clinical education, competency assessment and governance support, drawing on senior experience in the NHS and independent sector.</p>
+          <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
+        </Reveal>
+        <Reveal as="figure" className={`editorial-photo ${styles.portrait}`} delay={0.06}>
+          <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 50vw, (max-width: 1100px) 32vw, 360px" />
+        </Reveal>
+        <Reveal className={styles.years} delay={0.12}>
+          <p><strong>28+</strong> years in nursing and clinical leadership</p>
+        </Reveal>
+        <Reveal className={styles.credentials} delay={0.18}>
+          <h3>Leadership, qualifications &amp; accreditation</h3>
+          <dl>
+            <div>
+              <dt>Clinical leadership</dt>
+              <dd>Matron and Registered Manager</dd>
+            </div>
+            <div>
+              <dt>Education and training</dt>
+              <dd>Level 3 Award in Education and Training</dd>
+              <dd>Basic Life Support Instructor</dd>
+            </div>
+            <div>
+              <dt>C-CAF accreditation</dt>
+              <dd>Individually accredited care consultant</dd>
+            </div>
+          </dl>
         </Reveal>
       </div>
     </section>
