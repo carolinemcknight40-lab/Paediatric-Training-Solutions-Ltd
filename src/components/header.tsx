@@ -35,7 +35,7 @@ export function Header() {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close();
     };
-    const media = window.matchMedia("(min-width: 1101px)");
+    const media = window.matchMedia("(min-width: 1201px)");
     document.addEventListener("pointerdown", outside);
     media.addEventListener("change", close);
     window.addEventListener("popstate", close);
@@ -55,32 +55,38 @@ export function Header() {
           setActive("");
         } else if (open) { toggle.current?.focus(); close(); }
       }}>
-      <div className={`container ${styles.bar}`}>
+      <div className={styles.shell}>
         <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
           <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="132px" priority className={styles.logo}/>
         </Link>
-        <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
-          {navigation.map(({label, href}, i) => {
-            const links = panels[href as keyof typeof panels];
-            const expanded = active === href;
-            return <div className={styles.group} key={href} onBlur={event => {
-              if (expanded && !event.currentTarget.contains(event.relatedTarget)) setActive("");
-            }}>
-              <div className={styles.row}>
-                <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{label}</Link>
-                {links && <button type="button" data-disclosure aria-label={label + " options"} aria-expanded={expanded} aria-controls={`nav-panel-${i}`} onClick={() => setActive(expanded ? "" : href)}><ChevronDown size={14}/></button>}
-              </div>
-              {links && <div id={`nav-panel-${i}`} className={styles.panel} data-expanded={expanded} inert={!expanded}>
-                <div className={styles.panelTitle}>{href === "/training" ? <BookOpen size={19}/> : <ShieldCheck size={19}/>} {label}</div>
-                <div className={styles.links}>{links.map(({label: title, href: dest, description, icon: Icon}) =>
-                  <Link href={dest} onClick={close} key={dest}><Icon size={19} strokeWidth={1.6}/><span><strong>{title}</strong><small>{description}</small></span></Link>
-                )}</div>
-              </div>}
-            </div>;
-          })}
-        </nav>
-        <Link href="/contact" className={`polish-action ${styles.cta}`} onClick={close}>Book Training <ArrowRight size={15}/></Link>
-        <button type="button" className={styles.toggle} ref={toggle} aria-controls="main-nav" aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
+        <div className={styles.pill}>
+          <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
+            {navigation.map(({label, href}, i) => {
+              const links = panels[href as keyof typeof panels];
+              const expanded = active === href;
+              const current = pathname === href;
+              const inTraining = href === "/training" && (pathname.startsWith("/training/") || pathname === "/medication-management");
+              return <div className={styles.group} key={href} onBlur={event => {
+                if (expanded && !event.currentTarget.contains(event.relatedTarget)) setActive("");
+              }}>
+                <div className={styles.row} data-current={current || inTraining}>
+                  <Link href={href} aria-current={current ? "page" : inTraining ? "location" : undefined} onClick={close}>{label}</Link>
+                  {links && <button type="button" data-disclosure aria-label={label + " options"} aria-expanded={expanded} aria-controls={`nav-panel-${i}`} onClick={() => setActive(expanded ? "" : href)}><ChevronDown size={14}/></button>}
+                </div>
+                {links && <div id={`nav-panel-${i}`} className={styles.panel} data-expanded={expanded} inert={!expanded}>
+                  <div className={styles.panelTitle}>{href === "/training" ? <BookOpen size={19}/> : <ShieldCheck size={19}/>} {label}</div>
+                  <div className={styles.links}>{links.map(({label: title, href: dest, description, icon: Icon}) =>
+                    <Link href={dest} onClick={close} key={dest}><Icon size={19} strokeWidth={1.6}/><span><strong>{title}</strong><small>{description}</small></span></Link>
+                  )}</div>
+                </div>}
+              </div>;
+            })}
+          </nav>
+          <div className={styles.actions}>
+            <Link href="/contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15} aria-hidden="true" /></Link>
+            <button type="button" className={styles.toggle} ref={toggle} aria-controls="main-nav" aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
+          </div>
+        </div>
       </div>
     </header>
   );

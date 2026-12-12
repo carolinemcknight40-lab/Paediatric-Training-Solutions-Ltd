@@ -1,8 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import type { CatalogueCourse } from "@/data/catalogue";
 import { ButtonLink, Eyebrow } from "./ui";
-import { CourseArt } from "./course-art";
+import { Reveal } from "./reveal";
+import { courseIllustrations } from "@/data/illustrations";
 import styles from "./catalogue.module.css";
 
 const contents = [
@@ -14,12 +16,13 @@ const contents = [
 ] as const;
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
-  const { title, slug, details } = course;
+  const { title, slug, details, categoryId, competency } = course;
+  const illustration = courseIllustrations[slug];
   return (
     <main id="main-content">
       <section className="detail-hero">
         <div className="container">
-          <Link className="breadcrumb" href="/training">← All Training Courses</Link>
+          <Link className="breadcrumb" href={"/training#" + categoryId}>← All Training Courses</Link>
           <div className="detail-hero-grid">
             <div>
               <Eyebrow>Specialist nurse-led clinical training</Eyebrow>
@@ -28,15 +31,22 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
                 <ButtonLink href="/contact">Enquire About Training</ButtonLink>
               </div>
             </div>
-            <div className={styles.detailArt}>
-              <CourseArt slug={slug} />
+            <Reveal className={styles.detailArt} delay={0.04}>
+              {illustration && (
+                <figure className={styles.courseIllustration}>
+                  <Image src={illustration.src} alt={illustration.alt} width={illustration.width} height={illustration.height}
+                    sizes="(max-width: 767px) 90vw, 45vw" />
+                  <figcaption>AI-generated illustration for context only. Equipment and techniques may be inaccurate.</figcaption>
+                </figure>
+              )}
               <dl className={styles.facts}>
                 <div>
                   <dt>Duration and delivery options</dt>
-                  <dd>Contact us to discuss timing and delivery for your organisation.</dd>
+                  <dd>Timing and format are agreed around your learners, setting and clinical needs.</dd>
                 </div>
+                <div><dt>Competency assessment</dt><dd>{competency}</dd></div>
               </dl>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

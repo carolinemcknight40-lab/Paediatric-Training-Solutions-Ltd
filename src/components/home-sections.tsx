@@ -70,6 +70,7 @@ export function CarolineProfile() {
           </p>
           <div className="founder-biography">
             {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p>Caroline holds the Level 3 Award in Education and Training and is a Basic Life Support Instructor. Her experience spans acute paediatrics, community nursing, specialist schools and complex care.</p>
           </div>
           <div className="profile-credential">
             <BadgeCheck size={23} strokeWidth={1.5} aria-hidden="true" />
@@ -87,8 +88,10 @@ export function Testimonials() {
       <div className="container">
         <div className="testimonial-heading">
           <div>
-            <h2>Client Testimonials &amp; Google Reviews</h2>
+            <Eyebrow>Real experiences. Meaningful impact.</Eyebrow>
+            <h2>Trusted by <em>Professionals</em></h2>
           </div>
+          <p>Google reviews</p>
         </div>
         <GoogleReviewCarousel />
       </div>

@@ -32,24 +32,24 @@ export default function About() {
           </Reveal>
         </div>
       </section>
-      <section className="section">
+      <section className={`section ${styles.serviceList}`}>
         <div className="container">
           <Eyebrow>Our services</Eyebrow>
           <h2>Training, assessment <em>and consultancy</em></h2>
-          <div className={styles.cards}>
+          <Reveal className={styles.editorialList} delay={0.04}>
             <article><h3>Nurse-led clinical training</h3><p>Experienced registered nurses tailor each programme to the service, team and complex care needs. Face-to-face, online and out-of-hours options are available across the UK.</p><TextLink href="/training">Explore training courses</TextLink></article>
             <article><h3>Competency assessment</h3><p>Practical demonstrations, skills assessment and documented competency sign-off where appropriate.</p><TextLink href="/contact">Ask about competency assessment</TextLink></article>
             <article><h3>Clinical consultancy</h3><p>Ongoing advice and practical support for managers and clinical leads with governance, quality assurance, CQC preparation and service development.</p><TextLink href="/clinical-consultancy">Explore clinical consultancy</TextLink></article>
-          </div>
+          </Reveal>
         </div>
       </section>
       <section id="who-we-work-with" className={styles.band}>
         <div className="container">
           <h2>Who we work with</h2>
           <p className={styles.lead}>Across health, education and social care, we help teams develop their workforce, improve services and strengthen clinical governance.</p>
-          <div className={styles.editorialList}>
+          <Reveal className={styles.editorialList}>
             {supportAudiences.map(({ title, description }) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
-          </div>
+          </Reveal>
         </div>
       </section>
       <ValuesSection />

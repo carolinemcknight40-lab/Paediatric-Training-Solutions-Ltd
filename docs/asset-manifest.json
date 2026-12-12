@@ -6,48 +6,6 @@
     "alt": "Paediatric Training Solutions logo"
   },
   {
-    "file": "/assets/home-1.png",
-    "source": "https://static.wixstatic.com/media/c76c38_114950f11ab04cc9aaf43f3ef308f4c3~mv2.png",
-    "page": "home",
-    "alt": "3ED83664-7F0A-4F2D-959C-35FBBB34D619"
-  },
-  {
-    "file": "/assets/home-2.jpg",
-    "source": "https://static.wixstatic.com/media/c76c38_5ef9c9c29775483ba440a3f53e2eaf3f~mv2.jpg",
-    "page": "home",
-    "alt": "Anaphylaxis Awareness (Benedict's Law)"
-  },
-  {
-    "file": "/assets/home-3.jpg",
-    "source": "https://static.wixstatic.com/media/c76c38_7420cdc75b6444b88ad824cbf30ee6b1~mv2.jpg",
-    "page": "home",
-    "alt": "Epilepsy Awareness"
-  },
-  {
-    "file": "/assets/home-4.png",
-    "source": "https://static.wixstatic.com/media/c76c38_1b5412a14e3f45d48e27afa32e4320df~mv2.png",
-    "page": "home",
-    "alt": "Enteral Feeding"
-  },
-  {
-    "file": "/assets/home-5.jpg",
-    "source": "https://static.wixstatic.com/media/c76c38_885ef5ec2b564e4dbda483a28f9e53f1~mv2.jpg",
-    "page": "home",
-    "alt": "Medication Management"
-  },
-  {
-    "file": "/assets/home-6.jpg",
-    "source": "https://static.wixstatic.com/media/c76c38_ba124c7d766341769800bb5d7c33567c~mv2.jpg",
-    "page": "home",
-    "alt": "Asthma Awareness"
-  },
-  {
-    "file": "/assets/home-7.jpg",
-    "source": "https://static.wixstatic.com/media/c76c38_32027d2a5d424bffab15ebeebe4c1f1a~mv2.jpg",
-    "page": "home",
-    "alt": null
-  },
-  {
     "file": "/assets/home-13.jpeg",
     "source": "https://static.wixstatic.com/media/c76c38_e3ccca28301b479e99f6a66d0d7b9ece~mv2.jpeg",
     "page": "home",
@@ -58,78 +16,6 @@
     "source": "https://static.wixstatic.com/media/c76c38_177209ac970343258f9ea263c717a8eb~mv2.png",
     "page": "about-us",
     "alt": null
-  },
-  {
-    "file": "/assets/medication-management-1.jpeg",
-    "source": "https://static.wixstatic.com/media/c76c38_f54d4063e8d746d389738d75e56c295f~mv2.jpeg",
-    "page": "medication-management",
-    "alt": "Medication management training"
-  },
-  {
-    "file": "/assets/original/bespoke-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_d728bc7b94b24ca0ae41562b604bac9d~mv2.jpeg",
-    "page": "training",
-    "alt": "Caroline McKnight with a resuscitation training mannequin"
-  },
-  {
-    "file": "/assets/original/courses/tracheostomy-care-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_e464a5197e7a4a02b886dc805ba34a81~mv2.png",
-    "page": "training",
-    "alt": "Tracheostomy and breathing equipment"
-  },
-  {
-    "file": "/assets/original/courses/oxygen-safety-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_17061139698146a4ad846f5fdab5ea51~mv2.jpg",
-    "page": "training",
-    "alt": "Oxygen cylinder"
-  },
-  {
-    "file": "/assets/original/courses/suction-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_acad1c761cf641e589694105e91b1c9e~mv2.jpg",
-    "page": "training",
-    "alt": "Portable suction unit with tubing"
-  },
-  {
-    "file": "/assets/original/courses/paediatric-basic-life-support.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_32de4733855d4be5809ece9878d97aaa~mv2.jpg",
-    "page": "training",
-    "alt": "Paediatric first-aid illustration"
-  },
-  {
-    "file": "/assets/original/courses/communication-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_b6ae54b5c2894c7da15e43dee3342e77~mv2.jpg",
-    "page": "training",
-    "alt": "Two people talking"
-  },
-  {
-    "file": "/assets/original/courses/duty-of-candour-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_1a30a0c8caa640df89bc31492a26f234~mv2.jpg",
-    "page": "training",
-    "alt": "Handshake"
-  },
-  {
-    "file": "/assets/original/courses/mental-capacity-training.webp",
-    "source": "https://static.wixstatic.com/media/11062b_cb9ed3433d7f41599a9bf6222d1d6790~mv2.png",
-    "page": "training",
-    "alt": "Head in profile with abstract shapes"
-  },
-  {
-    "file": "/assets/original/courses/professional-boundaries-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_a8cb3eb9833a485fad551eb28abff585~mv2.jpg",
-    "page": "training",
-    "alt": "Healthcare professionals talking"
-  },
-  {
-    "file": "/assets/original/courses/record-keeping-training.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_aa40eefca6884b099e088aba1d2027f3~mv2.jpg",
-    "page": "training",
-    "alt": "Clipboard and written record"
-  },
-  {
-    "file": "/assets/original/community-consultancy.webp",
-    "source": "https://static.wixstatic.com/media/c76c38_5bb7ad6490154599aad98ae9dd5eb386~mv2.jpg",
-    "page": "clinical-consultancy",
-    "alt": "Care-service managers reviewing quality improvement plans"
   },
   {
     "file": "/assets/original/credentials/htn-quality.webp",
@@ -154,5 +40,109 @@
     "source": "https://static.wixstatic.com/media/c76c38_f043d8758be647099b1e686aa7424a2a~mv2.png",
     "page": "home",
     "alt": "Association of Healthcare Trainers Member"
+  },
+  {
+    "file": "/assets/portfolio/cover.webp",
+    "source": "Page 1 of Caroline’s supplied Paediatric Training Solutions Portfolio PDF",
+    "page": "home and portfolio",
+    "alt": "Cover of the Paediatric Training Solutions clinical training and consultancy portfolio"
+  },
+  {
+    "file": "/assets/illustrations/classroom-healthcare-training.webp",
+    "source": "Caroline’s supplied image library / 01_Classroom_presentations/classroom-healthcare-training.jpg",
+    "page": "homepage-carousel",
+    "alt": "Illustration of a presenter speaking to a group about healthcare training",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/tabletop-paediatric-assessment.webp",
+    "source": "Caroline’s supplied image library / 02_Practical_simulation/tabletop-paediatric-assessment.jpg",
+    "page": "homepage-carousel",
+    "alt": "Illustration of a group around a paediatric training mannequin on a table",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/clinical-skills-presentation.webp",
+    "source": "Caroline’s supplied image library / 01_Classroom_presentations/clinical-skills-presentation.jpg",
+    "page": "homepage-carousel",
+    "alt": "Illustration of a facilitator presenting clinical skills to a seated group",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/complex-care-workshop.webp",
+    "source": "Caroline’s supplied image library / 01_Classroom_presentations/complex-care-workshop.jpg",
+    "page": "homepage-carousel",
+    "alt": "Illustration of a small group in a complex care workshop",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/specialist-complex-care-education.webp",
+    "source": "Caroline’s supplied image library / 01_Classroom_presentations/specialist-complex-care-education.jpg",
+    "page": "homepage-hero",
+    "alt": "Illustration of a classroom discussion about specialist complex care",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/floor-emergency-response.webp",
+    "source": "Caroline’s supplied image library / 02_Practical_simulation/floor-emergency-response.jpg",
+    "page": "training",
+    "alt": "Illustration of a group discussing emergency response beside a training mannequin",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/inclusive-healthcare-education.webp",
+    "source": "Caroline’s supplied image library / 01_Classroom_presentations/inclusive-healthcare-education.jpg",
+    "page": "training",
+    "alt": "Illustration of a presentation on inclusive healthcare education",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/anaphylaxis-auto-injector.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/anaphylaxis-auto-injector.jpg",
+    "page": "course",
+    "alt": "Illustration of learners looking at an auto-injector training device",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/asthma-inhaler-spacer.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/asthma-inhaler-spacer.jpg",
+    "page": "course",
+    "alt": "Illustration of a presenter holding an inhaler and spacer near a mannequin",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/enteral-feeding.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/enteral-feeding.jpg",
+    "page": "course",
+    "alt": "Illustration of a training mannequin beside feeding equipment",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/epilepsy-buccal-midazolam.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/epilepsy-buccal-midazolam.jpg",
+    "page": "course",
+    "alt": "Illustration of learners discussing rescue medication beside a mannequin",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/non-invasive-ventilation.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/non-invasive-ventilation.jpg",
+    "page": "course",
+    "alt": "Illustration of a presenter holding a ventilation mask and tubing",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/oxygen-equipment.webp",
+    "source": "Caroline’s supplied image library / 03_Course_specific_simulation/oxygen-equipment.jpg",
+    "page": "course",
+    "alt": "Illustration of learners looking at a mask and oxygen cylinder",
+    "kind": "AI-generated illustration"
+  },
+  {
+    "file": "/assets/illustrations/floor-cpr-practice.webp",
+    "source": "Caroline’s supplied image library / 02_Practical_simulation/floor-cpr-practice.jpg",
+    "page": "course",
+    "alt": "Illustration of learners gathered around a paediatric resuscitation mannequin",
+    "kind": "AI-generated illustration"
   }
 ]

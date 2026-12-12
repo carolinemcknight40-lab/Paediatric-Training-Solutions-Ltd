@@ -1,0 +1,112 @@
+.services {
+  --tile-gap: clamp(9px, 1vw, 14px);
+  --tile-width: calc((100cqw - 3 * var(--tile-gap)) / 3.25);
+  container-type: inline-size;
+}
+.viewport {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.viewport:focus-visible { outline-offset: 3px; }
+.viewport[data-dragging="true"], .viewport[data-dragging="true"] a { cursor: grabbing; }
+.viewport:not([data-ready="true"]) { overflow-x: auto; }
+.viewport:not([data-ready="true"]) [data-copy] { display: none; }
+.track, .sequence { display: flex; align-items: stretch; gap: var(--tile-gap); width: max-content; }
+.viewport[data-ready="true"] .track { will-change: transform; }
+.tile { flex: 0 0 var(--tile-width); width: var(--tile-width); }
+.tileLink {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  min-height: 250px;
+  aspect-ratio: 1.32;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--purple-dark);
+  color: white;
+}
+.tileLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 #ffffff75;
+  background: linear-gradient(126deg, transparent 38%, #ffffff26 49%, transparent 61%) 100% 0 / 260% 100%;
+  pointer-events: none;
+}
+.tileLink::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 24%, #25172f29 44%, #25172fbd 77%, #25172ff2);
+}
+.tileLink img { z-index: -2; object-fit: cover; pointer-events: none; }
+.tileLink:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.tileContent {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px clamp(13px, 1.5vw, 23px) 17px;
+}
+.tileContent h3 {
+  max-width: 16ch;
+  font: 600 clamp(20px, 2vw, 28px)/1.12 var(--heading-font);
+  letter-spacing: -.027em;
+  color: white;
+}
+.tileArrow {
+  box-sizing: content-box;
+  flex: none;
+  align-self: end;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: white;
+  box-shadow: inset 0 1px 0 #fffc, 0 3px 10px #25172f50;
+}
+.tileLink:is(:hover, :focus-visible) .tileArrow { background: var(--lilac); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin-top: 8px; }
+.toolbar p { font-size: .78rem; line-height: 1.38; }
+.controls { display: flex; gap: 4px; flex: none; }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: linear-gradient(150deg, white, var(--lilac-soft));
+}
+.controls button:hover { border-color: var(--purple); background: var(--lilac); }
+@media (max-width: 1020px) {
+  .services { --tile-width: calc((100cqw - 2 * var(--tile-gap)) / 2.24); }
+}
+@media (max-width: 620px) {
+  .services { --tile-width: calc((100cqw - var(--tile-gap)) / 1.17); }
+  .tileLink { min-height: 225px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tileLink img { transition: transform .5s ease; }
+  .tileLink::before { transition: background-position var(--motion-sheen); }
+  .tileLink:is(:hover, :focus-visible)::before { background-position: 0 0; }
+  .tileArrow { transition: background-color .22s ease, transform .22s ease; }
+  .controls button { transition: background-color .22s ease, border-color .22s ease; }
+  .tileLink:focus-visible img { transform: scale(1.045); }
+  @media (hover: hover) {
+    .tileLink:hover img { transform: scale(1.045); }
+    .tileLink:hover .tileArrow { transform: translateX(3px); }
+  }
+}
+
+.tileLink[data-text-only="true"] { background: radial-gradient(ellipse at 98% 0%, #ffffff25, transparent 72%), var(--polish-band); }
+.tileLink[data-text-only="true"]::after { content: none; }
+.tileLink[data-text-only="true"] .tileContent { align-self: stretch; align-items: end; }
+.tileDescription { margin-top: 10px; color: var(--lilac-soft); font-size: clamp(.82rem, 1.06vw, 1rem); line-height: 1.5; }

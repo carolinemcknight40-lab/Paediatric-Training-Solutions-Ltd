@@ -9,9 +9,9 @@ export function Reveal({ children, className, as = "div", delay = 0 }: { childre
       <Element
         className={className}
         initial={false}
-        whileInView={reduced ? undefined : { opacity: [0.9, 1], y: [7, 0] }}
+        whileInView={reduced ? undefined : { opacity: [0.87, 1], y: [10, 0] }}
         viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.55, delay, ease: "easeOut" }}
+        transition={{ duration: 0.46, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </Element>

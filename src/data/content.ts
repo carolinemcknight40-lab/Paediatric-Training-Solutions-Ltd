@@ -4,6 +4,7 @@ export const navigation = [
   { label: "About Us", href: "/about-us" },
   { label: "Training Courses", href: "/training" },
   { label: "Clinical Consultancy", href: "/clinical-consultancy" },
+  { label: "Our Portfolio", href: "/portfolio" },
   { label: "Contact Us", href: "/contact" },
 ];
 export const heroDescription =
@@ -69,12 +70,6 @@ export const supportAudiences = [
   { title: "Community and support organisations", description: "Clinical training and competency assessments for community teams and personal assistants, alongside care planning and governance advice." },
 ];
 
-export const trainingAreas = [
-  "Complex care and clinical procedures",
-  "Medication safety and emergency response",
-  "Safeguarding and professional practice",
-  "Communication, inclusion and transitions",
-];
 export const values = [
   {
     title: "Clinical Excellence",

@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
 import styles from "./footer.module.css";
-
-export function FooterEnquiryOnInnerPages({ children }: { children: ReactNode }) {
-  return usePathname() === "/" ? null : children;
-}
 
 export function FooterArt() {
   const art = useRef<SVGSVGElement>(null);

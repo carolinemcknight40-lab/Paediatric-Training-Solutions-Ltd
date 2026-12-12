@@ -37,3 +37,11 @@ The shared requests above apply to every row. This table records what the source
 | [Record Keeping](https://www.paediatrictrainingsolutions.co.uk/record-keeping-training) | Scenario-based review of records. No learner assessment is described. | Whether documentation exercises are formally assessed. |
 | [Safeguarding Children Level 2](https://www.paediatrictrainingsolutions.co.uk/safeguarding-children-level-2) | Theory-based cases and discussion. Appropriate level depends on professional role. | Any knowledge check, pass criteria and framework used by the provider. |
 | [Safeguarding Children Level 3](https://www.paediatrictrainingsolutions.co.uk/safeguarding-children-level-3) | Theory-based complex cases and reflection. The employer or safeguarding lead should confirm level suitability. | Any learner assessment, pass criteria and framework used by the provider. |
+
+## Portfolio revision
+
+The seven-page portfolio supplements the original [training catalogue](https://www.paediatrictrainingsolutions.co.uk/training) and its 21 individual pages. The directory now groups the same routes into the four approved categories and uses source-specific assessment wording. Conditions on course pages distinguish awareness, assessment and employer authorisation. Search matches course titles, overviews and topics.
+
+The portfolio gives examples of one-hour refreshers, half-day and full-day programmes, on-site training and live online training for suitable theory topics. It does not tie these examples to individual courses. Course-specific timing, delivery, assessment commissioning, certification and refresher intervals still require confirmation. Broader topics such as stoma care are presented as bespoke enquiries. They do not create new course routes or learning outcomes.
+
+The original training catalogue primarily uses subject illustrations. For Paediatric Basic Life Support the revision uses the original photograph of Caroline with a resuscitation training mannequin. Other course pages retain relevant existing artwork until approved course-specific photos are available. Additional photography in the service carousel, category introductions and consultancy page comes from the original website.

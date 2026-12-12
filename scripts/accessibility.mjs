@@ -17,6 +17,7 @@ try {
       "/about-us",
       "/clinical-consultancy",
       "/contact",
+      "/portfolio",
       "/medication-management",
       "/training/anaphylaxis",
     ]) {

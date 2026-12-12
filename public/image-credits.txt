@@ -1,11 +1,11 @@
 Paediatric Training Solutions — photo credits
 
-Caroline feedback revision
-The logo, company training demonstration, founder portrait, consultancy
-photographs, restored course artwork and accreditation marks come from the
-original Paediatric Training Solutions website. The repository's asset manifest
-records the original URLs. The restored photographs and artwork were converted
-to WebP and may be cropped to fit their frames.
+Current website imagery
+The company logo, founder portrait and accreditation marks are existing company assets.
+The portfolio cover is reproduced from Caroline's supplied portfolio PDF.
+Service and course illustrations come from Caroline's supplied website image library.
+The library identifies these as AI-generated scenes for illustrative use only.
+They do not depict actual staff, patients or training sessions.
 
 Archived credits for photographs used in the earlier redesign
 
