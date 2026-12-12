@@ -86,3 +86,4 @@ Run `npm run test:reviews` with Node.js 24 for the mocked API tests. With the ap
 ## Dependency note
 
 The lockfile records the installed versions. `npm audit --omit=dev` returned zero production advisories. The full audit reported fourteen high-severity entries through one transitive **development-tooling** `picomatch` advisory, including dependent packages; the installed latest release had no patched version available at review time. The full reports are in `docs/dependency-audit.json` and `docs/production-dependency-audit.json`. Review and update tooling when an upstream patch becomes available; no incompatible downgrade was applied.
+Website revision ready for deployment.
