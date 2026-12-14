@@ -27,7 +27,9 @@ export function Header() {
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (open) nav.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    if (open && toggle.current?.matches(":focus-visible")) {
+      nav.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    }
   }, [open]);
   const pathname = usePathname();
   function close() { setActive(""); setOpen(false); }
@@ -47,7 +49,11 @@ export function Header() {
   }, []);
   return (
     <header ref={root} className={styles.header}
-      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
+      onBlur={event => {
+        // A touch tap can blur focus without transferring it before the click.
+        if (open && !event.relatedTarget) return;
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
       onKeyDown={event => {
         if (event.key !== "Escape") return;
         if (active) {
@@ -67,6 +73,7 @@ export function Header() {
               const current = pathname === href;
               const inTraining = href === "/training" && (pathname.startsWith("/training/") || pathname === "/medication-management");
               return <div className={styles.group} key={href} onBlur={event => {
+                if (open && !event.relatedTarget) return;
                 if (expanded && !event.currentTarget.contains(event.relatedTarget)) setActive("");
               }}>
                 <div className={styles.row} data-current={current || inTraining}>

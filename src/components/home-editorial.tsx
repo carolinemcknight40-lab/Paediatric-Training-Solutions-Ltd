@@ -233,7 +233,8 @@ const serviceItems: ServiceItem[] = [
   },
   {
     title: "Clinical Consultancy",
-    description: "Independent support with governance, regulatory readiness, complex care and interim clinical leadership.",
+    illustration: serviceIllustrations.consultancy,
+    position: "55% center",
     href: "/clinical-consultancy",
   },
   {

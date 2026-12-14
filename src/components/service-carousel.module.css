@@ -2,6 +2,7 @@
   --tile-gap: clamp(9px, 1vw, 14px);
   --tile-width: calc((100cqw - 3 * var(--tile-gap)) / 3.25);
   container-type: inline-size;
+  position: relative;
 }
 .viewport {
   overflow: clip;
@@ -72,20 +73,35 @@
   box-shadow: inset 0 1px 0 #fffc, 0 3px 10px #25172f50;
 }
 .tileLink:is(:hover, :focus-visible) .tileArrow { background: var(--lilac); }
-.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin-top: 8px; }
-.toolbar p { font-size: .78rem; line-height: 1.38; }
-.controls { display: flex; gap: 4px; flex: none; }
-.controls button {
+.disclosure {
+  position: absolute;
+  z-index: 2;
+  inset: 8px auto auto 8px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--purple-dark);
+  font-size: .75rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.motionControl {
+  position: absolute;
+  z-index: 2;
+  inset: 8px 8px auto auto;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--purple-dark);
   background: linear-gradient(150deg, white, var(--lilac-soft));
 }
-.controls button:hover { border-color: var(--purple); background: var(--lilac); }
+.motionControl:is(:hover, :focus-visible) { border-color: var(--purple); background: var(--lilac); }
+@media (prefers-reduced-motion: reduce) {
+  .motionControl { display: none; }
+}
 @media (max-width: 1020px) {
   .services { --tile-width: calc((100cqw - 2 * var(--tile-gap)) / 2.24); }
 }
@@ -98,7 +114,7 @@
   .tileLink::before { transition: background-position var(--motion-sheen); }
   .tileLink:is(:hover, :focus-visible)::before { background-position: 0 0; }
   .tileArrow { transition: background-color .22s ease, transform .22s ease; }
-  .controls button { transition: background-color .22s ease, border-color .22s ease; }
+  .motionControl { transition: background-color .22s ease, border-color .22s ease; }
   .tileLink:focus-visible img { transform: scale(1.045); }
   @media (hover: hover) {
     .tileLink:hover img { transform: scale(1.045); }

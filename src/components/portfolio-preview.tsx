@@ -5,9 +5,9 @@ import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow } from "./ui";
 import styles from "./portfolio.module.css";
 
-export function PortfolioCover() {
+export function PortfolioCover({ sizes = "(max-width: 620px) 180px, 270px" }: { sizes?: string }) {
   return <Image src={portfolioCover} alt="Cover of the Paediatric Training Solutions specialist clinical training and healthcare consultancy portfolio"
-    width={703} height={994} sizes="(max-width: 620px) 180px, 270px" className={styles.cover} />;
+    width={703} height={994} sizes={sizes} className={styles.cover} />;
 }
 
 export function PortfolioDownload({ secondary = false }: { secondary?: boolean }) {
@@ -33,7 +33,7 @@ export function PortfolioPreview() {
             </div>
             <p className={styles.fileDetails}>{portfolioFileDetails}</p>
           </div>
-          <div className={styles.coverStage}><PortfolioCover /></div>
+          <div className={styles.coverStage}><PortfolioCover sizes="(max-width: 460px) 58vw, (max-width: 800px) 245px, (max-width: 1200px) 32vw, 420px" /></div>
         </Reveal>
       </div>
     </section>

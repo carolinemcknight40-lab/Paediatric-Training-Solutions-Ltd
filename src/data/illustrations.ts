@@ -10,6 +10,7 @@ export const illustrationDisclosure = "AI-generated illustrations for context on
 
 export const serviceIllustrations = {
   specialist: { src: `${directory}/classroom-healthcare-training.webp`, alt: "Illustration of a presenter speaking to a group about healthcare training" },
+  consultancy: { src: `${directory}/healthcare-consultancy.webp`, alt: "Illustration of a clinical team discussing paperwork around a table" },
   competency: { src: `${directory}/tabletop-paediatric-assessment.webp`, alt: "Illustration of a group around a paediatric training mannequin on a table" },
   trainer: { src: `${directory}/clinical-skills-presentation.webp`, alt: "Illustration of a facilitator presenting clinical skills to a seated group" },
   bespoke: { src: `${directory}/complex-care-workshop.webp`, alt: "Illustration of a small group in a complex care workshop" },

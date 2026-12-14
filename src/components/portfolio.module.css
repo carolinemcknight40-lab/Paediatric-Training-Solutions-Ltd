@@ -20,7 +20,16 @@
   background: radial-gradient(ellipse at 72% 7%, #ffffff37, transparent 75%), var(--polish-band);
 }
 .cover { width: min(100%, 270px); height: auto; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--polish-lift); }
-.preview .cover { max-width: 175px; }
+.preview .coverStage { position: relative; padding: 0; }
+.preview .cover {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 94%;
+  max-height: 90%;
+}
 .contents { background: white; }
 .contents dl { max-width: 850px; margin: 20px 0 24px; }
 .contents dl > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 8px 20px; padding-block: 13px; border-top: 1px solid var(--line); }
@@ -29,6 +38,10 @@
 @media (max-width: 680px) {
   .panel, .contents dl > div { grid-template-columns: minmax(0, 1fr); }
   .cover { max-width: 180px; }
+}
+@media (max-width: 800px) {
+  .preview .panel { grid-template-columns: minmax(0, 1fr); }
+  .preview .coverStage { min-height: clamp(280px, 86vw, 380px); }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

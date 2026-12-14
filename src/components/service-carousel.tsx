@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { illustrationDisclosure, type Illustration } from "@/data/illustrations";
+import type { Illustration } from "@/data/illustrations";
 import styles from "./service-carousel.module.css";
 
 export type ServiceItem = {
   title: string;
-  description: string;
+  description?: string;
   illustration?: Illustration;
   href: string;
   position?: string;
@@ -136,7 +136,7 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
           <li key={title} className={styles.tile}>
             <Link href={href} className={styles.tileLink} data-text-only={!illustration || undefined} tabIndex={duplicate ? -1 : undefined}
               aria-labelledby={`service-${copy}-${index}`}
-              aria-describedby={`service-description-${copy}-${index}`}
+              aria-describedby={description ? `service-description-${copy}-${index}` : undefined}
               onMouseDown={duplicate ? event => event.preventDefault() : undefined}
               onFocus={duplicate ? undefined : event => {
                 if (!event.currentTarget.matches(":focus-visible")) return;
@@ -158,8 +158,10 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
               <div className={styles.tileContent}>
                 <div>
                   <h3 id={`service-${copy}-${index}`}>{title}</h3>
-                  <p className={illustration ? "sr-only" : styles.tileDescription}
-                    id={`service-description-${copy}-${index}`}>{description}</p>
+                  {description && (
+                    <p className={illustration ? "sr-only" : styles.tileDescription}
+                      id={`service-description-${copy}-${index}`}>{description}</p>
+                  )}
                 </div>
                 <ArrowRight size={20} aria-hidden="true" className={styles.tileArrow} />
               </div>
@@ -171,13 +173,26 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
   }
 
   return (
-    <section id="consultancy" className={styles.services} aria-labelledby="services-heading">
+    <section id="consultancy" className={styles.services} aria-labelledby="services-heading"
+      onPointerEnter={event => { if (event.pointerType === "mouse") movement.current.hover = true; }}
+      onPointerLeave={() => { movement.current.hover = false; }}
+      onFocus={event => { movement.current.focus = event.target.matches(":focus-visible"); }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) movement.current.focus = false; }}>
       <h2 className="sr-only" id="services-heading">How we can help</h2>
+      <span className={styles.disclosure}>AI-generated illustrations</span>
+      <span className="sr-only" id="service-keys">Use the left and right arrow keys to browse services.</span>
+      {!reduced && (
+        <button type="button" className={styles.motionControl} aria-label={paused ? "Play carousel" : "Pause carousel"} aria-controls="service-track"
+          onClick={() => {
+            pausedByUser.current = !pausedByUser.current;
+            setPaused(pausedByUser.current);
+          }}>
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>
+      )}
       <div ref={viewport} className={styles.viewport} id="service-track" tabIndex={0}
-        role="group" aria-label="Services carousel"
-        onPointerEnter={event => { if (event.pointerType === "mouse") movement.current.hover = true; }}
+        role="group" aria-label="Services carousel" aria-describedby="service-keys"
         onPointerLeave={event => {
-          movement.current.hover = false;
           if (!drag.current?.moved && event.pointerType === "mouse") finishDrag();
         }}
         onPointerDown={event => {
@@ -206,30 +221,12 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
           event.preventDefault();
           event.stopPropagation();
         }}
-        onFocus={event => { if (event.target === event.currentTarget && event.currentTarget.matches(":focus-visible")) movement.current.focus = true; }}
-        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) movement.current.focus = false; }}
         onKeyDown={event => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();
           step(event.key === "ArrowRight" ? 1 : -1);
         }}>
         <div ref={track} className={styles.track}>{[-1, 0, 1].map(renderTiles)}</div>
-      </div>
-      <div className={styles.toolbar}>
-        <p>{illustrationDisclosure}</p>
-        <div className={styles.controls} aria-label="Service carousel controls" role="group">
-          <button type="button" aria-label="Previous service" aria-controls="service-track" onClick={() => step(-1)}><ChevronLeft size={19} aria-hidden="true" /></button>
-          {!reduced && (
-            <button type="button" aria-label={paused ? "Play carousel" : "Pause carousel"} aria-controls="service-track"
-              onClick={() => {
-                pausedByUser.current = !pausedByUser.current;
-                setPaused(pausedByUser.current);
-              }}>
-              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            </button>
-          )}
-          <button type="button" aria-label="Next service" aria-controls="service-track" onClick={() => step(1)}><ChevronRight size={19} aria-hidden="true" /></button>
-        </div>
       </div>
     </section>
   );

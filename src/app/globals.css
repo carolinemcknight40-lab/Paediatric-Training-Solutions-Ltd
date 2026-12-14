@@ -449,13 +449,13 @@ textarea:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: var(--space-grid);
-  padding-block: var(--space-stack);
+  margin-top: var(--space-tight);
+  padding-block: var(--space-tight);
   border-top: 1px solid #e5dfe8;
 }
 .hero-bottom p {
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 16px;
   font-style: italic;
   color: #796e80;
 }
@@ -463,7 +463,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--purple);
 }
 
@@ -496,13 +496,13 @@ textarea:focus-visible {
 }
 .trust-item h2 {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.7;
 }
 .trust-item p {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 1px;
 }
 .section-heading {
@@ -1517,10 +1517,10 @@ textarea:focus-visible {
     padding-inline: 18px;
   }
   .trust-item h2 {
-    font-size: 10px;
+    font-size: 12px;
   }
   .trust-item p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .trust-item > svg {
     width: 23px;
@@ -1696,10 +1696,10 @@ textarea:focus-visible {
     padding-left: 0;
   }
   .trust-item h2 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .trust-item p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .section-heading {
     grid-template-columns: 1fr;
@@ -1980,11 +1980,11 @@ textarea:focus-visible {
   }
   .hero-bottom { gap: var(--space-stack); }
   .hero-bottom p {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 190px;
   }
   .hero-bottom a {
-    font-size: 9px;
+    font-size: 11px;
     gap: 8px;
   }
   .trust-section {
@@ -1998,11 +1998,11 @@ textarea:focus-visible {
     padding-inline: 13px;
   }
   .trust-item h2 {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
   }
   .trust-item p {
-    font-size: 8px;
+    font-size: 10px;
     line-height: 1.7;
     margin-top: 3px;
   }
@@ -2475,10 +2475,10 @@ textarea:focus-visible {
   }
   .hero-bottom p {
     max-width: 165px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .hero-bottom a {
-    font-size: 8px;
+    font-size: 10px;
     gap: 6px;
   }
   .section-heading h2 {
@@ -2510,10 +2510,10 @@ textarea:focus-visible {
     width: 21px;
   }
   .trust-item h2 {
-    font-size: 9px;
+    font-size: 11px;
   }
   .trust-item p {
-    font-size: 8px;
+    font-size: 10px;
   }
   .expertise-list svg {
     display: none;
@@ -2643,10 +2643,10 @@ textarea:focus-visible {
     min-height: 48px;
   }
   .trust-item h2 {
-    font-size: 10px;
+    font-size: 12px;
   }
   .trust-item p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .contact-copy > p:not(.eyebrow) {
     font-size: 14px;
@@ -2692,10 +2692,10 @@ textarea:focus-visible {
     padding: 24px;
   }
   .trust-item h2 {
-    font-size: 9px;
+    font-size: 11px;
   }
   .trust-item p {
-    font-size: 8px;
+    font-size: 10px;
   }
 }
 @keyframes menu-in {
@@ -2997,7 +2997,8 @@ textarea:focus-visible {
 .review-policy p { margin: 8px 0 0; }
 
 /* Supporting surfaces use sage with plum text. Butter marks small details. */
-.trust-section, .bespoke-card, .assessment-note, .sidebar-note { background: var(--sage-wash); }
+.trust-section { background: var(--lilac-soft); }
+.bespoke-card, .assessment-note, .sidebar-note { background: var(--sage-wash); }
 .bespoke-card .eyebrow, .bespoke-card .text-link { color: var(--purple-dark); }
 .experience-icon, .course-link > span { background: var(--sage); color: var(--ink); }
 .course-link:hover > span { background: var(--butter); }
