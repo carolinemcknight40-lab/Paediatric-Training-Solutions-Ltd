@@ -19,5 +19,6 @@ docs/logo-check.png
 .npmrc
 .aws/
 .vercel/
+.client-auth/
 /image-assets/*
 !/image-assets/IMAGE-INVENTORY.md
