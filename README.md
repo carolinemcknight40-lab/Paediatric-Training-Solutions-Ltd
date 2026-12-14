@@ -71,11 +71,21 @@ npm run qa:a11y
 
 The scripts use the locally installed Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Adjust `executablePath` in the two scripts if Chrome is installed elsewhere. `QA_URL` can override the default local URL. Browser screenshots and results are written under `qa/`. The scripts verify responsive overflow, page routes, images, mobile menu/Escape, required-field and email validation, demonstration submission, cleared values and browser storage. Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on representative desktop/mobile pages. Automated checks do not replace a manual accessibility audit.
 
-## Google reviews setup
+## Client deployment
+
+The sole Git remote, `origin`, is [Caroline’s repository](https://github.com/carolinemcknight40-lab/Paediatric-Training-Solutions-Ltd). Preserve the existing Git history and push to `main` without force-pushing.
+
+After verifying the GitHub push, import this repository into a Vercel project owned by Caroline’s authorised account. Use `main` as the production branch, the repository root as the root directory, the Next.js framework preset, `npm ci` to install dependencies, and `npm run build` to build. Leave the output directory at the Next.js default. Do not link a project in another account.
+
+There is no checked-in Vercel project or organisation identifier. Link the CLI only after confirming access to Caroline’s workspace. Canonical URLs and sitemap entries use `SITE_URL` when explicitly set; otherwise they use Vercel’s production project hostname, then the deployment hostname. Local builds fall back to `http://localhost:3000`. Set `SITE_URL` to the approved HTTPS production URL if needed and rebuild after changing it.
+
+Restore `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` securely in the new project’s Production environment. Neither value is stored in this repository. Keep raw `image-assets/` originals, local QA captures, credentials and generated build files excluded. Git retains only the image inventory from the private library; deployment excludes the entire library.
+
+## Google reviews configuration
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), select a project with billing enabled, enable **Places API (New)**, and create an API key restricted to **Places API (New)**. This key is for server requests. If the deployment has dedicated static egress, apply an IP restriction for that egress. [Google API key security guidance](https://developers.google.com/maps/api-security-best-practices)
 2. Find and verify the Place ID for Caroline’s Paediatric Training Solutions Google Business Profile. Use the [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) and confirm the results open the intended listing.
-3. In the existing [Vercel project](https://vercel.com/outliersynapse-projects/paediatric-), open **Settings → Environment Variables**. Add `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` to **Production**. Add them to **Preview** only if preview deployments should also request billable reviews. For local testing, copy `.env.example` to `.env.local`, set both values and restart Next.js. Keep the values out of Git.
+3. In Caroline’s new Vercel project, open **Settings → Environment Variables**. Add `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` to **Production**. Add them to **Preview** only if preview deployments should also request billable reviews. For local testing, copy `.env.example` to `.env.local`, set both values and restart Next.js. Keep the values out of Git.
 4. Open **Deployments**, then redeploy the latest production deployment. Open `/api/google-reviews` on that deployment and check for HTTP 200. On the homepage, scroll to **Trusted by Professionals**, verify the listing’s rating and review count, and open the read and write links to confirm they point to the correct business. [Vercel environment variable settings](https://vercel.com/docs/environment-variables/managing-environment-variables)
 
 The homepage requests fresh data when the reviews section enters the viewport. The endpoint uses a narrow field mask, a five-second timeout and no persistent caching. It shares concurrent requests and allows up to five requests per visitor and 30 upstream calls per minute in each running Vercel instance. Configure Google Cloud API quotas for a project-wide cap. Review requests use the Place Details Enterprise + Atmosphere billing tier, and Google returns at most five reviews. [Place Details documentation](https://developers.google.com/maps/documentation/places/web-service/place-details)
