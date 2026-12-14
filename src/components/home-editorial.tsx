@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { trainingCategories } from "@/data/training-categories";
-import { heroIllustration, serviceIllustrations } from "@/data/illustrations";
+import { serviceIllustrations } from "@/data/illustrations";
 import { ServiceCarousel, type ServiceItem } from "./service-carousel";
 import Link from "next/link";
 import { Reveal } from "./reveal";
@@ -13,18 +13,15 @@ import { catalogue } from "@/data/catalogue";
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <div className="container hero-grid">
-        <div className="hero-copy">
+      <div className={`container ${styles.heroIntro}`}>
+        <Reveal>
           <Eyebrow>
             <span className="eyebrow-line" />
             Specialist nurse-led expertise
           </Eyebrow>
-          <h1 id="hero-heading">
-            Clinical Training <span className="ampersand">&</span>
-            <br />
-            <em>Healthcare</em>
-            <br />
-            <em>Consultancy</em>
+          <h1 id="hero-heading" className={styles.heroHeading}>
+            <span>Clinical Training <span className="ampersand">&</span></span>
+            <em>Healthcare Consultancy</em>
           </h1>
           <p className="hero-description">{heroDescription}</p>
           <div className="hero-actions">
@@ -40,19 +37,8 @@ export function Hero() {
               Across the UK
             </span>
           </div>
-        </div>
-        <div className="hero-visual">
-          <div className="hero-image">
-            <Image
-              src={heroIllustration.src}
-              alt={heroIllustration.alt}
-              fill
-              sizes="(max-width: 767px) 100vw, 56vw"
-              priority
-            />
-          </div>
-          <div className={styles.heroDisclosure}>AI-generated illustration</div>
-          <div className="experience-note">
+        </Reveal>
+        <Reveal delay={0.12} className={styles.heroCredibility}>
             <span className="experience-icon">
               <Stethoscope size={28} strokeWidth={1.4} aria-hidden="true" />
             </span>
@@ -61,8 +47,7 @@ export function Hero() {
               <p>of nursing & clinical leadership</p>
             </div>
             <span className="note-line" />
-          </div>
-        </div>
+        </Reveal>
       </div>
       <div className={`container ${styles.carouselShell}`}><ServiceCarousel items={serviceItems} /></div>
       <div className="container hero-bottom">
@@ -131,7 +116,7 @@ export function ClinicalCredibility() {
           <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
         </Reveal>
         <Reveal as="figure" className={`editorial-photo ${styles.portrait}`} delay={0.06}>
-          <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 50vw, (max-width: 1100px) 32vw, 360px" />
+          <Image src="/images/founder/caroline-mcknight.webp" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 50vw, (max-width: 1100px) 32vw, 360px" />
         </Reveal>
         <Reveal className={styles.years} delay={0.12}>
           <p><strong>28+</strong> years in nursing and clinical leadership</p>

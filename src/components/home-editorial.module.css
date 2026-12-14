@@ -1,5 +1,5 @@
-.leadership { padding-block: clamp(24px, 4vw, 52px); background: var(--lilac-soft); }
-.programmes { padding-block: clamp(12px, 1.8vw, 25px); }
+.leadership { padding-block: var(--section-space); background: var(--lilac-soft); }
+.programmes { padding-block: var(--space-tight); }
 .programmeGrid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
 .assessment, .programmeGrid article {
   border-radius: 6px;
@@ -11,7 +11,6 @@
 .programmeGrid p, .assessment p { max-width: 55ch; margin-block: 8px 12px; }
 .credibility {
   display: grid;
-  width: min(1120px, calc(100% - 80px));
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr) minmax(0, 1.12fr);
   grid-template-areas: "intro intro portrait" "metric credentials credentials";
   gap: clamp(10px, 1.4vw, 18px);
@@ -65,7 +64,6 @@
 
 @media (max-width: 820px) {
   .credibility {
-    width: calc(100% - 40px);
     grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr) minmax(0, 1fr);
   }
   .credentials dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
@@ -116,7 +114,7 @@
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(22px, 6vw, 84px);
+  gap: var(--space-grid);
 }
 .trainingIntro h2 { max-width: 13ch; }
 .trainingIntro > p:not(:global(.eyebrow), .courseCount) { max-width: 48ch; margin-top: 16px; }
@@ -157,19 +155,43 @@
   .subjects a:is(:hover,:focus-visible) svg { translate: 2px -2px; }
 }
 
-.carouselShell { margin-top: clamp(55px, 6vw, 84px); }
-@media (max-width: 1200px) { :global(.hero) { padding-top: clamp(25px, 4vw, 52px); } }
-@media (max-width: 767px) { .carouselShell { margin-top: 18px; } }
+.carouselShell { margin-top: var(--space-grid); }
 
-.heroDisclosure {
-  position: absolute;
-  z-index: 1;
-  top: clamp(10px, 1.3vw, 18px);
-  right: clamp(12px, 2vw, 28px);
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--purple-dark);
-  font-size: 11px;
-  line-height: 1.45;
+.heroIntro {
+  padding-block: 12px 0;
+  text-align: center;
+}
+.heroIntro :global(.eyebrow) { justify-content: center; margin-bottom: 16px; }
+.heroHeading.heroHeading { max-width: none; margin-inline: auto; }
+.heroHeading > span, .heroHeading > em { display: block; }
+.heroIntro :global(.hero-description) { max-width: 640px; margin: 18px auto 0; }
+.heroIntro :global(.hero-actions) { flex-direction: row; align-items: center; justify-content: center; margin-top: 22px; }
+.heroIntro :global(.hero-footnote) { justify-content: center; margin-top: 16px; }
+.heroCredibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 12px 22px;
+  border-left: 3px solid var(--purple);
+  border-radius: 0 12px 12px 0;
+  background: var(--polish-surface);
+  box-shadow: var(--polish-elevation);
+  text-align: left;
+}
+.heroCredibility strong { font: 400 28px/1.2 var(--serif); color: var(--purple); }
+.heroCredibility p { margin-top: 3px; font-size: 12px; }
+.heroCredibility :global(.experience-icon) { flex: none; }
+@media (min-width: 768px) {
+  .heroHeading > span, .heroHeading > em { white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  .heroIntro { padding-top: 6px; }
+  .heroIntro :global(.hero-description) { margin-top: 14px; }
+  .heroIntro :global(.hero-actions) { margin-top: 18px; }
+  .heroCredibility { gap: 10px; padding: 10px 14px; margin-top: 18px; }
+  .heroCredibility :global(.note-line) { display: none; }
 }

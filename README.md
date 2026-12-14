@@ -43,7 +43,8 @@ The prototype includes `noindex, nofollow` metadata. This is an indexing prefere
 - `src/data/content.ts`: business content, course catalogue and medication detail, separate from presentation.
 - `src/components/`: header/mobile navigation, buttons, page sections, form, reveal and footer.
 - `src/app/globals.css`: palette, typography, layout, component styling, breakpoints and reduced-motion rules.
-- `public/assets/`: original downloaded assets, without logo alteration or generated portraits.
+- `image-assets/`: private client source library. Consult the [image inventory](image-assets/IMAGE-INVENTORY.md) before placing imagery.
+- `public/images/`: approved, optimised website images. The downloadable portfolio PDF remains under `public/assets/`.
 
 Purple `#7952A3`, soft lavender surfaces, sage and butter accents, dark plum text, Georgia display headings and system sans body text form the reusable design system. The homepage uses alternating editorial compositions, simple course cards and restrained borders. Responsive layouts were checked at 1440, 1024, 768, 390 and 375px.
 

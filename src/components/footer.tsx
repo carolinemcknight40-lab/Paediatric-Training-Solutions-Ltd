@@ -38,9 +38,9 @@ export function Footer() {
             <Image
               className={styles.logo}
               sizes="148px"
-              src="/assets/home-0.webp"
-              width={1906}
-              height={825}
+              src="/images/branding/company-logo.webp"
+              width={960}
+              height={416}
               alt="Paediatric Training Solutions Ltd"
             />
           </Link>
@@ -58,10 +58,10 @@ export function Footer() {
         </nav>
         <div className={styles.accreditation}>
           <Image
-            src="/assets/home-13.jpeg"
+            src="/images/branding/c-caf-accredited-consultant.webp"
             alt="C-CAF Accredited Consultant — Membership #100173"
-            width={1983}
-            height={454}
+            width={990}
+            height={227}
             sizes="165px"
           />
           <p>
@@ -73,7 +73,7 @@ export function Footer() {
       </div>
       <div className={`container ${styles.providerBadges}`} role="group" aria-label="Provider accreditation and membership badges">
         {providerBadges.map(({ file, label }) => (
-          <Image key={file} src={`/assets/original/credentials/${file}.webp`} width={108} height={66} alt={label} />
+          <Image key={file} src={`/images/branding/${file}.webp`} width={108} height={66} alt={label} />
         ))}
       </div>
       <div className={`container ${styles.bottom}`}>

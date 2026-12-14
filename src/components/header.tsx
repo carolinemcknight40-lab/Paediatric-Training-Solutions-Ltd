@@ -55,9 +55,9 @@ export function Header() {
           setActive("");
         } else if (open) { toggle.current?.focus(); close(); }
       }}>
-      <div className={styles.shell}>
+      <div className={`container ${styles.shell}`}>
         <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
-          <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="132px" priority className={styles.logo}/>
+          <Image src="/images/branding/company-logo.webp" width={960} height={416} alt="Paediatric Training Solutions Ltd" sizes="(max-width: 1200px) 105px, 132px" priority className={styles.logo}/>
         </Link>
         <div className={styles.pill}>
           <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>

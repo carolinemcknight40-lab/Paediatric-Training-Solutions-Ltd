@@ -18,7 +18,7 @@ const contents = [
 export default function PortfolioPage() {
   return (
     <main id="main-content">
-      <section className={`page-intro ${styles.intro}`}>
+      <section className="page-intro">
         <div className="container">
           <div className={styles.panel}>
             <div className={styles.copy}>

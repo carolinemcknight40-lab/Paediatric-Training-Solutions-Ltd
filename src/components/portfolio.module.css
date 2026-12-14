@@ -1,5 +1,4 @@
-.preview { padding-block: clamp(18px, 3vw, 40px); }
-.intro:global(.page-intro) { padding-block: clamp(20px, 3vw, 45px); }
+.preview { padding-block: var(--section-space); }
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
@@ -9,7 +8,7 @@
   background: var(--polish-surface);
   box-shadow: var(--polish-elevation);
 }
-.copy { align-self: center; padding: clamp(19px, 3.6vw, 47px); }
+.copy { align-self: center; padding: var(--space-card); }
 .copy h2 { max-width: 20ch; }
 .copy p:not(:global(.eyebrow)) { max-width: 56ch; margin: 12px 0 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -17,7 +16,7 @@
 .coverStage {
   display: grid;
   place-items: center;
-  padding: clamp(18px, 3vw, 40px);
+  padding: var(--space-card);
   background: radial-gradient(ellipse at 72% 7%, #ffffff37, transparent 75%), var(--polish-band);
 }
 .cover { width: min(100%, 270px); height: auto; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--polish-lift); }
