@@ -43,10 +43,13 @@
 .credentials h4 { margin: 0 0 6px; color: var(--purple-dark); font: 400 22px/1.2 var(--serif); }
 .accreditation { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: var(--purple-dark); font-size: 14px; }
 .accreditation svg { flex: none; }
-@media (min-width: 1201px) and (min-height: 620px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1201px) and (min-height: 420px) and (hover: hover) and (pointer: fine) {
   .visual { position: sticky; top: var(--anchor-offset); }
   /* Leave room for the attached experience panel and keep the full card in view. */
   .photo { max-height: calc(100svh - var(--anchor-offset) - 132px); }
+}
+@media (min-width: 1201px) and (420px <= height < 620px) and (hover: hover) and (pointer: fine) {
+  .photo img { object-position: center 18%; }
 }
 @media (max-width: 1200px), (hover: none), (pointer: coarse) {
   .spread { grid-template-columns: minmax(0, 1fr); }
