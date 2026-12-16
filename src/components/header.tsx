@@ -15,7 +15,7 @@ const panels = {
   ],
   "/clinical-consultancy": [
     { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/clinical-consultancy", icon: ClipboardCheck },
-    { label: "Caroline McKnight", description: "Meet our Founder & Clinical Director.", href: "/about-us", icon: Users },
+    { label: "About Us", description: "Learn about Paediatric Training Solutions.", href: "/about-us", icon: Users },
     { label: "Contact Us", description: "Discuss your consultancy requirements.", href: "/contact", icon: Mail },
   ],
 };
@@ -23,6 +23,7 @@ const panels = {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const root = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -33,6 +34,22 @@ export function Header() {
   }, [open]);
   const pathname = usePathname();
   function close() { setActive(""); setOpen(false); }
+  useEffect(() => {
+    let wasScrolled = false;
+    const update = () => {
+      const next = window.scrollY > 24;
+      if (next === wasScrolled) return;
+      wasScrolled = next;
+      setScrolled(next);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("pageshow", update);
+    };
+  }, []);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close();
@@ -48,7 +65,7 @@ export function Header() {
     };
   }, []);
   return (
-    <header ref={root} className={styles.header}
+    <header ref={root} className={styles.header} data-scrolled={scrolled}
       onBlur={event => {
         // A touch tap can blur focus without transferring it before the click.
         if (open && !event.relatedTarget) return;

@@ -47,11 +47,10 @@ export default function ClinicalConsultancy() {
         <div className={`container ${styles.consultancyLeadership}`}>
           <div>
             <Eyebrow>Clinical leadership</Eyebrow>
-            <h2 id="consultancy-leadership">Led by <em>Caroline McKnight</em></h2>
+            <h2 id="consultancy-leadership">Support for <em>your service</em></h2>
           </div>
           <Reveal delay={0.04}>
-            <p>Caroline brings over 28 years of nursing experience and has held senior NHS and independent-sector roles as a Matron, Director of Clinical Services and Registered Manager. C-CAF accredits her personally as a care consultant.</p>
-            <p>In previous senior roles, Caroline reviewed 79 complex care packages and co-developed an NHS transition service. Adult-service assignments are accepted where the scope, expertise and governance arrangements are appropriate.</p>
+            <p>Adult-service assignments are accepted where the scope, expertise and governance arrangements are appropriate.</p>
             <div className={styles.consultancyActions}>
               <ButtonLink href="/contact">Discuss Your Service</ButtonLink>
               <TextLink href="/portfolio">View Our Portfolio</TextLink>

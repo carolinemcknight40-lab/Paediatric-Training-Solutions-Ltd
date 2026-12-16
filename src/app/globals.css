@@ -45,7 +45,7 @@
   box-sizing: border-box;
 }
 @media (max-width: 1200px) {
-  :root { --content-gutter: clamp(20px, 4vw, 48px); --anchor-offset: 14px; }
+  :root { --content-gutter: clamp(20px, 4vw, 48px); --anchor-offset: 84px; }
 }
 @media (max-width: 767px) {
   :root { --content-gutter: 20px; }
@@ -370,7 +370,7 @@ textarea:focus-visible {
   align-items: center;
   margin-top: 27px;
   color: #71627c;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.025em;
 }
 .hero-footnote svg {
@@ -718,6 +718,9 @@ textarea:focus-visible {
   font-size: 13px;
   line-height: 1.9;
   margin-top: 24px;
+}
+.consultancy-copy > p + .button {
+  margin-top: 18px;
 }
 .service-list {
   margin-block: 23px 29px;
@@ -1502,7 +1505,7 @@ textarea:focus-visible {
     margin-right: 15px;
   }
   .hero-footnote {
-    font-size: 9px;
+    font-size: 11px;
   }
   .experience-note {
     left: -17px;
@@ -1936,7 +1939,7 @@ textarea:focus-visible {
     justify-content: center;
   }
   .hero-footnote {
-    font-size: 9px;
+    font-size: 11px;
     margin-top: 23px;
     align-items: center;
   }
@@ -2500,7 +2503,7 @@ textarea:focus-visible {
     font-size: 8px;
   }
   .hero-footnote {
-    font-size: 8px;
+    font-size: 10px;
   }
   .trust-item {
     padding-inline: 10px;
@@ -2622,7 +2625,7 @@ textarea:focus-visible {
     padding-inline: 14px;
   }
   .hero-footnote {
-    font-size: 10px;
+    font-size: 12px;
   }
   .section-heading > p,
   .consultancy-copy > p:not(.eyebrow),
@@ -2683,7 +2686,7 @@ textarea:focus-visible {
     padding-inline: 13px;
   }
   .hero-footnote {
-    font-size: 9px;
+    font-size: 11px;
   }
   .course-image {
     height: 225px;

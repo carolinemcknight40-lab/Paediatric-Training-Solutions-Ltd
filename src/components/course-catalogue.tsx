@@ -32,7 +32,7 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
       <section className={`container ${styles.categoryOverview}`} aria-labelledby="category-overview-heading">
         <h2 id="category-overview-heading">Explore our training</h2>
         <div className={styles.categoryGrid}>
-          {trainingCategories.map(({ id, title, description, slugs }, index) => {
+          {trainingCategories.map(({ id, title, description }, index) => {
             const illustration = categoryIllustrations[id];
             return (
               <Reveal key={id} className={styles.categoryTile} delay={index * 0.05}>
@@ -41,7 +41,6 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
                 </div>}
                 {illustration && <span className={styles.imageDisclosure}>AI-generated illustration</span>}
                 <div className={styles.categoryCopy}>
-                  <p className={styles.categoryCount}>{slugs.length} courses</p>
                   <h3>{title}</h3>
                   <p>{description}</p>
                   <a href={`#${id}`} aria-label={`Explore Courses: ${title}`} onClick={(event) => {
@@ -76,7 +75,7 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
                 {trainingCategories.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
               </select>
             </div>
-            <p role="status">{results.length} {results.length === 1 ? "course" : "courses"}</p>
+            <p className="sr-only" role="status">{query || category ? (results.length ? "Matching courses shown." : "No courses match your filters.") : "All courses shown."}</p>
           </div>
           <div id="course-results" className={styles.directory}>
             {trainingCategories.map(({ id, title }) => {

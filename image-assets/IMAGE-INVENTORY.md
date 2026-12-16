@@ -19,8 +19,8 @@ Review snapshot for the local approval build. The private source library contain
 | Individual courses | Keep labelled images on Anaphylaxis, Asthma, Enteral Feeding, Epilepsy, BiPAP / CPAP, Oxygen Safety and Paediatric Basic Life Support. Keep the other 14 reading-focused. Reframe the Basic Life Support crop around the mannequin and learners. |
 | Clinical Consultancy | Keep the dedicated page typography-led. The supplied discussion illustration is used only on the homepage carousel card in local preview. |
 | Competency Assessments, Bespoke Training and Train-the-Trainer | The distinct images appear with each service in the homepage carousel. Keep the corresponding editorial copy sections and additional-services tiles text-led to avoid displaying the same scenes again. |
-| Homepage founder, About Us and shared branding | Keep the genuine professional portrait on the founder tile and full profile. Keep the original logo and accreditation marks in their existing shared placements. |
-| Portfolio, Contact and reviews | Keep the client’s cover and downloadable PDF. Contact needs no image. Google attribution and review-author images are managed by the existing reviews integration. |
+| Homepage, About Us and shared branding | Keep the genuine professional portrait on the homepage founder section and the About Us profile. Keep the original logo and accreditation marks in their existing shared placements. |
+| Portfolio, Contact and reviews | Use a website preview of the client’s cover with the founder block removed. Preserve the original downloadable PDF. Contact needs no image. Google attribution and review-author images are managed by the existing reviews integration. |
 
 Complex care and the BiPAP / CPAP course intentionally share the ventilation scene. The category uses it as an example of its clinical scope and the course uses it as topic context. The heading and caption distinguish these placements.
 

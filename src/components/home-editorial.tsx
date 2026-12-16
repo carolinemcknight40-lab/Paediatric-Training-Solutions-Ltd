@@ -8,7 +8,6 @@ import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
 import { ArrowDown, ArrowUpRight, BookOpen, Check, ClipboardCheck, Monitor, ShieldCheck, Stethoscope } from "lucide-react";
 import { consultancyDescription, consultancyServices, expertise, heroDescription } from "@/data/content";
-import { catalogue } from "@/data/catalogue";
 
 export function Hero() {
   return (
@@ -37,16 +36,6 @@ export function Hero() {
               Across the UK
             </span>
           </div>
-        </Reveal>
-        <Reveal delay={0.12} className={styles.heroCredibility}>
-            <span className="experience-icon">
-              <Stethoscope size={28} strokeWidth={1.4} aria-hidden="true" />
-            </span>
-            <div>
-              <strong>28+ years</strong>
-              <p>of nursing & clinical leadership</p>
-            </div>
-            <span className="note-line" />
         </Reveal>
       </div>
       <div className={`container ${styles.carouselShell}`}><ServiceCarousel items={serviceItems} /></div>
@@ -107,19 +96,18 @@ export function TrustSection() {
 export function ClinicalCredibility() {
   return (
     <section className={styles.leadership} aria-labelledby="leadership-heading">
+      <h2 id="leadership-heading" className={`container ${styles.leadershipHeading}`}>
+        Meet Our <em>Founder &amp; Clinical Director</em>
+      </h2>
       <div className={`container ${styles.credibility}`}>
         <Reveal className={styles.intro}>
-          <Eyebrow>Meet Our Founder &amp; Clinical Director</Eyebrow>
-          <h2 id="leadership-heading">Caroline McKnight</h2>
+          <h3>Caroline McKnight</h3>
           <p className={styles.role}>Registered Nurse (Child)</p>
           <p className={styles.bio}>Caroline leads clinical education, competency assessment and governance support, drawing on senior experience in the NHS and independent sector.</p>
           <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
         </Reveal>
         <Reveal as="figure" className={`editorial-photo ${styles.portrait}`} delay={0.06}>
-          <Image src="/images/founder/caroline-mcknight.webp" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 50vw, (max-width: 1100px) 32vw, 360px" />
-        </Reveal>
-        <Reveal className={styles.years} delay={0.12}>
-          <p><strong>28+</strong> years in nursing and clinical leadership</p>
+          <Image src="/images/founder/caroline-mcknight.webp" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 100vw, (max-width: 1100px) 32vw, 360px" />
         </Reveal>
         <Reveal className={styles.credentials} delay={0.18}>
           <h3>Leadership, qualifications &amp; accreditation</h3>
@@ -152,7 +140,6 @@ export function TrainingOverview() {
           <Eyebrow>Specialist Clinical Training</Eyebrow>
           <h2 id="training-heading">Building confidence. <em>Enhancing care.</em></h2>
           <p>Explore our comprehensive range of nurse-led clinical training courses designed to develop knowledge, practical skills and confidence in delivering care.</p>
-          <p className={styles.courseCount}><strong>{catalogue.length}</strong> Specialist training courses</p>
           <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
         </div>
         <ul className={styles.subjects}>
@@ -200,8 +187,7 @@ export function ExpertiseSection() {
           </h2>
           <div className="expertise-rule" />
           <p>
-            Drawing on over 28 years of nursing experience and senior clinical
-            leadership, we deliver bespoke, evidence-informed training tailored
+            We deliver bespoke, evidence-informed training tailored
             to the needs of each organisation, its workforce and the people they
             support.
           </p>

@@ -16,6 +16,31 @@
   height: auto;
 }
 .main > div:first-child > a:first-child { display: inline-block; vertical-align: top; }
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.socialLinks a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: var(--lilac-soft);
+}
+.socialLinks a:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--purple-dark);
+  border-color: var(--purple-dark);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .socialLinks a { transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
+  .socialLinks a:hover { transform: translateY(-2px); }
+}
 .main > div:first-child > p {
   margin-block: 9px 5px;
   color: #51415d;

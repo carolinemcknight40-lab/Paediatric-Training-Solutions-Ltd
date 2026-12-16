@@ -1,4 +1,4 @@
-import { CarolineProfile } from "@/components/home-sections";
+import { CarolineProfile } from "./founder-profile";
 import { ButtonLink, Eyebrow, TextLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { pageMetadata } from "@/data/site";

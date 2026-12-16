@@ -1,15 +1,12 @@
-import Image from "next/image";
 import {
   ArrowRight,
   Award,
-  BadgeCheck,
   Heart,
   Mail,
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
 import {
-  biography,
   email,
   values,
 } from "@/data/content";
@@ -39,43 +36,6 @@ export function ValuesSection() {
               </article>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function CarolineProfile() {
-  return (
-    <section
-      id="caroline"
-      className="section caroline-section"
-    >
-      <div className="container caroline-grid">
-        <div className="portrait-wrap editorial-photo">
-          <Image
-            src="/images/founder/caroline-mcknight.webp"
-            alt="Caroline McKnight in her clinical uniform"
-            fill
-            sizes="(max-width: 767px) 100vw, 40vw"
-          />
-        </div>
-        <div className="caroline-copy">
-          <Eyebrow>Meet our founder</Eyebrow>
-          <h2>Caroline <em>McKnight</em></h2>
-          <p className="profile-role">
-            Founder & Clinical Director
-            <br />
-            <span>Registered Nurse (Child)</span>
-          </p>
-          <div className="founder-biography">
-            {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p>Caroline holds the Level 3 Award in Education and Training and is a Basic Life Support Instructor. Her experience spans acute paediatrics, community nursing, specialist schools and complex care.</p>
-          </div>
-          <div className="profile-credential">
-            <BadgeCheck size={23} strokeWidth={1.5} aria-hidden="true" />
-            <span>Individually C-CAF accredited care consultant</span>
-          </div>
         </div>
       </div>
     </section>

@@ -36,6 +36,19 @@ try {
       const heading = page.getByRole("heading", { level: 1 });
       await expect(heading).toHaveCount(1);
       await expect(heading).toBeVisible();
+      const { pageCopy, metadata } = await page.evaluate(() => ({
+        pageCopy: document.body.innerText,
+        metadata: [...document.querySelectorAll('meta[content], script[type="application/ld+json"]')]
+          .map((element) => element.getAttribute("content") ?? element.textContent).join(" "),
+      }));
+      assert.doesNotMatch(`${pageCopy} ${metadata}`, /\b\d+\s+(?:(?:specialist|nurse-led|clinical|training)\s+)*courses?\b/i, route);
+      if (route === "/about-us") {
+        await expect(page.locator("#caroline h3")).toHaveText("Caroline McKnight");
+        assert.match(pageCopy, /28\+ Years of Nursing & Leadership/);
+      } else {
+        assert.doesNotMatch(`${pageCopy} ${metadata}`, /\b28\+?\s+years/i, route);
+        if (route !== "/") assert.doesNotMatch(`${pageCopy} ${metadata}`, /\b(?:Caroline|McKnight)\b/i, route);
+      }
       const header = page.locator("body > header");
       const [navBox, headingBox] = await Promise.all([header.boundingBox(), heading.boundingBox()]);
       assert.ok(navBox.y + navBox.height <= headingBox.y + 1, `${route} header overlap at ${width}`);
@@ -55,7 +68,7 @@ try {
           "Clinical Competency Assessments",
           "Train-the-Trainer",
           "Bespoke Training",
-          "Caroline McKnight",
+          "Meet Our Founder & Clinical Director",
           "Discover how we can support your organisation",
           "Trusted by Professionals",
           "Contact Us",
@@ -134,10 +147,9 @@ try {
       return new DOMMatrix(transform).m41;
     });
     const initial = await translation();
-    const next = page.getByRole("button", { name: "Next service" });
-    for (let index = 0; index < 5; index++) await next.click();
+    for (let index = 0; index < 5; index++) await track.press("ArrowRight");
     assert.ok(Math.abs(await translation() - initial) < 1, "Loop returns to the same position");
-    await next.click();
+    await track.press("ArrowRight");
     assert.ok(await translation() < initial - 100, "Next moves the carousel");
     await track.press("ArrowLeft");
     assert.ok(Math.abs(await translation() - initial) < 1, "Keyboard returns to the start");

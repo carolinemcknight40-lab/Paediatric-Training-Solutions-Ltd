@@ -45,7 +45,6 @@
   font: clamp(24px, 2.8vw, 36px)/1.1 var(--serif);
 }
 .categoryCopy p { max-width: 50ch; color: inherit; line-height: 1.5; }
-.categoryCopy .categoryCount { margin-bottom: 7px; color: var(--lilac-accent); font-weight: 700; font-size: 13px; }
 .categoryCopy a {
   display: inline-flex;
   align-items: center;
@@ -74,7 +73,7 @@
 .directoryHeading p { max-width: 65ch; margin-top: 7px; }
 .searchBar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
   align-items: end;
   gap: 12px 20px;
   margin-bottom: 24px;
@@ -83,7 +82,6 @@
   box-shadow: var(--polish-elevation);
   border-radius: 10px;
 }
-.searchBar p { align-self: end; min-width: 8ch; padding-bottom: 9px; color: var(--purple-dark); font-weight: 600; }
 .searchField { min-width: 0; }
 .searchField label { display: block; margin-bottom: 5px; color: var(--ink); font-weight: 600; }
 .searchField :is(input, select) {
@@ -196,7 +194,6 @@
   .detailMasthead[data-illustrated="true"] { grid-template-areas: "title" "photo" "facts"; }
   .portfolioRow :global(.button) { justify-self: start; }
   .searchBar { gap: 10px; }
-  .searchBar p { padding-bottom: 0; }
   .courseSidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .courseTable { font-size: .875rem; }
   .courseTable thead th:last-child { width: 68px; }

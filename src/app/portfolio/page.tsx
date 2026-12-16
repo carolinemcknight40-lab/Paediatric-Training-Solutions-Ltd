@@ -11,7 +11,7 @@ const contents = [
   ["Specialist clinical training", "Single-topic courses, combined programmes, refreshers and bespoke person-specific training."],
   ["Workforce development", "Flexible on-site and suitable online training, Train-the-Trainer programmes and practical, task-specific sign-off where commissioned."],
   ["Healthcare consultancy", "Clinical governance, regulatory readiness, care package reviews, service mobilisation and interim leadership."],
-  ["Caroline’s professional experience", "Senior NHS and independent-sector roles and examples of work from those roles."],
+  ["Clinical leadership experience", "Senior NHS and independent-sector roles and examples of work from those roles."],
   ["Working together", "Who we support and how we agree the scope, delivery and follow-up for each commission."],
 ];
 
@@ -24,7 +24,7 @@ export default function PortfolioPage() {
             <div className={styles.copy}>
               <Eyebrow>Paediatric Training Solutions Ltd</Eyebrow>
               <h1>Our Portfolio</h1>
-              <p>Our portfolio brings together Caroline’s clinical training, workforce development and consultancy services for teams across health, education and social care.</p>
+              <p>Our portfolio brings together our clinical training, workforce development and consultancy services for teams across health, education and social care.</p>
               <div className={styles.actions}>
                 <a href={portfolioFile} className="button button-secondary" target="_blank" rel="noopener">Open Portfolio PDF <span className="sr-only">(opens in a new tab)</span></a>
                 <PortfolioDownload />

@@ -10,7 +10,7 @@ import styles from "@/components/catalogue.module.css";
 export const metadata = pageMetadata(
   "/training",
   "Clinical Training Courses",
-  "Search 21 specialist nurse-led clinical training courses for children's and adults' services across health, education and social care.",
+  "Explore specialist nurse-led clinical training courses for children's and adults' services across health, education and social care.",
 );
 
 export default function Training() {

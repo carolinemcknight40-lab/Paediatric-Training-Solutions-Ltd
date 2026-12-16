@@ -20,15 +20,14 @@
   background: radial-gradient(ellipse at 72% 7%, #ffffff37, transparent 75%), var(--polish-band);
 }
 .cover { width: min(100%, 270px); height: auto; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--polish-lift); }
-.preview .coverStage { position: relative; padding: 0; }
+.preview .coverStage { position: relative; container-type: size; padding: 0; }
 .preview .cover {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: auto;
+  width: min(calc(100% - 16px), calc((100cqh - 16px) * 703 / 994));
+  max-width: none;
   height: auto;
-  max-width: 94%;
-  max-height: 90%;
 }
 .contents { background: white; }
 .contents dl { max-width: 850px; margin: 20px 0 24px; }

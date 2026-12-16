@@ -105,7 +105,8 @@ export const expertise = [
 ];
 export const biography = [
   "After more than 28 years working as a Paediatric Nurse, Senior Leader, Matron, and Registered Manager, I founded Paediatric Training Solutions Ltd with a clear purpose: to help improve the quality, safety, and confidence of those caring for children and young people with complex healthcare needs.",
-  "Our clinical consultancy is informed by extensive senior NHS and independent-sector leadership experience, including Paediatric Matron, Clinical Director and Registered Manager roles. As an individually C-CAF accredited care consultant, our Founder provides specialist support to adult and children's services in clinical governance, CQC preparation, quality assurance, service development and workforce competency.",
+  "Our clinical consultancy is informed by extensive senior NHS and independent-sector leadership experience, including Paediatric Matron, Clinical Director and Registered Manager roles.",
+  "As an individually C-CAF accredited care consultant, our Founder provides specialist support to adult and children's services in clinical governance, CQC preparation, quality assurance, service development and workforce competency.",
   "Throughout my career, I saw first-hand the challenges faced by healthcare providers, schools, and care organisations supporting children with additional medical needs. I recognised a growing need for practical, evidence-based training that not only develops clinical skills but also gives professionals the confidence to provide safe, compassionate, and effective care.",
   "Paediatric Training Solutions Ltd was created to bridge the gap between healthcare, education, and care settings. By delivering bespoke training, consultancy, and clinical support, I help organisations equip their teams with the knowledge, skills, and confidence they need to achieve the highest standards of care and improve outcomes for the children and families they support.",
 ];
