@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ButtonLink, Eyebrow, TextLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { consultancyDescription } from "@/data/content";
@@ -46,6 +47,14 @@ export default function ClinicalConsultancy() {
       <section className={styles.band} aria-labelledby="consultancy-leadership">
         <div className={`container ${styles.consultancyLeadership}`}>
           <div>
+            <Image
+              className={styles.consultantPortrait}
+              src="/images/founder/caroline-mcknight.webp"
+              width={1064}
+              height={1478}
+              sizes="(max-width: 767px) 96px, 144px"
+              alt="Caroline McKnight, Founder and Clinical Director"
+            />
             <Eyebrow>Clinical leadership</Eyebrow>
             <h2 id="consultancy-leadership">Support for <em>your service</em></h2>
           </div>

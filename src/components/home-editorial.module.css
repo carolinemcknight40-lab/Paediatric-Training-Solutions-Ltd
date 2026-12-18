@@ -62,8 +62,8 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "portrait" "credentials";
   }
-  .portrait { min-height: clamp(185px, 54vw, 300px); }
-  .portrait img { object-position: 50% 26%; }
+  .portrait { width: min(100%, 380px); aspect-ratio: 1064 / 1478; justify-self: center; }
+  .portrait img { object-position: center; }
   .credentials dl { grid-template-columns: minmax(0, 1fr); row-gap: 10px; margin-top: 12px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

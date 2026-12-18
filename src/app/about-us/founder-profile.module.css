@@ -16,8 +16,8 @@
   box-shadow: 0 12px 28px #51337224, 0 2px 6px #30263814;
 }
 .photo, .experience { width: 100%; min-width: 0; }
-.photo { position: relative; aspect-ratio: 4 / 5; background: var(--lilac); }
-.photo img { object-fit: cover; object-position: center 30%; }
+.photo { position: relative; aspect-ratio: 1064 / 1478; background: var(--lilac); }
+.photo img { object-fit: cover; object-position: center; }
 .experience {
   display: grid;
   gap: 5px;
@@ -43,20 +43,19 @@
 .credentials h4 { margin: 0 0 6px; color: var(--purple-dark); font: 400 22px/1.2 var(--serif); }
 .accreditation { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: var(--purple-dark); font-size: 14px; }
 .accreditation svg { flex: none; }
-@media (min-width: 1201px) and (min-height: 420px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (min-height: 420px) and (hover: hover) and (pointer: fine) {
+  /* Scale both dimensions together so the entire portrait and caption fit under the navbar. */
+  .spread {
+    --photo-height: calc(100svh - var(--anchor-offset) - 132px);
+    grid-template-columns: min(36%, var(--photo-height) * 1064 / 1478) minmax(0, 1fr);
+  }
   .visual { position: sticky; top: var(--anchor-offset); }
-  /* Leave room for the attached experience panel and keep the full card in view. */
-  .photo { max-height: calc(100svh - var(--anchor-offset) - 132px); }
 }
-@media (min-width: 1201px) and (420px <= height < 620px) and (hover: hover) and (pointer: fine) {
-  .photo img { object-position: center 18%; }
+@media (min-width: 768px) and (420px <= height < 620px) and (hover: hover) and (pointer: fine) {
+  .experience { padding: 10px 8px; }
+  .experience strong { font-size: clamp(27px, 6.5svh, 34px); }
 }
-@media (max-width: 1200px), (hover: none), (pointer: coarse) {
+@media (max-width: 767px) {
   .spread { grid-template-columns: minmax(0, 1fr); }
-  .visual { width: min(100%, 420px); }
-}
-@media (max-width: 680px) {
-  .visual { width: 100%; }
-  .photo { aspect-ratio: 6 / 5; }
-  .photo img { object-position: center 23%; }
+  .visual { width: min(100%, 380px); justify-self: center; }
 }

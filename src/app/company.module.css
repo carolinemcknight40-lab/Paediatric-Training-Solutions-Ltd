@@ -128,3 +128,22 @@
 @media (max-width: 767px) {
   .consultancyIntro, .consultancyLeadership { grid-template-columns: minmax(0, 1fr); }
 }
+.consultantPortrait {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: clamp(96px, 11vw, 144px);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: var(--polish-elevation);
+}
+.consultancyLeadership > div:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-stack);
+  align-content: center;
+}
+
+.consultancyLeadership :global(.eyebrow) { align-self: end; }
+@media (min-width: 768px) {
+  .consultancyLeadership { grid-template-columns: 1fr 1fr; }
+}
