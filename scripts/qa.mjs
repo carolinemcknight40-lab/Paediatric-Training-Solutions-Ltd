@@ -140,6 +140,7 @@ try {
     "Please enter a valid email address.",
   );
   await page.getByLabel("Email address").fill("demo@example.test");
+  await page.route("**/api/enquiry", route => route.fulfill({ status: 202, json: { accepted: true } }));
   const submissions = [];
   const requestListener = (request) => {
     if (
@@ -150,14 +151,13 @@ try {
   };
   page.on("request", requestListener);
   await page.getByRole("button", { name: "Send Enquiry" }).click();
-  await page.getByRole("heading", { name: "Demonstration complete" }).waitFor();
+  await page.getByRole("heading", { name: "Enquiry sent" }).waitFor();
   await page.waitForTimeout(250);
   assert.deepEqual(
     submissions,
-    [],
-    "The demo must not submit personal information",
+    [new URL("/api/enquiry", base).href],
   );
-  await page.getByRole("button", { name: "Try the form again" }).click();
+  await page.getByRole("button", { name: "Send another enquiry" }).click();
   assert.equal(await page.getByLabel("First name").inputValue(), "");
   assert.equal(await page.getByLabel("Email address").inputValue(), "");
   assert(
@@ -166,7 +166,7 @@ try {
     ),
   );
   results.push(
-    "Demo form: required errors, email validation, first-error focus, valid demo state, no submission requests, cleared values, no browser storage.",
+    "Enquiry form: required errors, email validation, first-error focus, one intercepted request, cleared values, no browser storage.",
   );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(base + "/medication-management", {

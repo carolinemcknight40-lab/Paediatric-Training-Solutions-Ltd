@@ -25,11 +25,12 @@ try {
   await page.getByLabel("Email address").fill("demo@example.test");
   await page.getByRole("radio", { name: "No", exact: true }).check();
   await page.getByLabel("How can we help you?").fill("Sample enquiry.");
+  await page.route("**/api/enquiry", route => route.fulfill({ status: 202, json: { accepted: true } }));
   const submissions = [];
   page.on("request", request => { if (request.method() === "POST") submissions.push(request.url()); });
   await page.getByRole("button", { name: "Send Enquiry" }).click();
-  await page.getByRole("heading", { name: "Demonstration complete" }).waitFor();
-  assert.deepEqual(submissions, []);
+  await page.getByRole("heading", { name: "Enquiry sent" }).waitFor();
+  assert.deepEqual(submissions, ["http://127.0.0.1:3000/api/enquiry"]);
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });
   const noJs = await noJsContext.newPage();
   await noJs.goto("http://127.0.0.1:3000");
@@ -39,7 +40,7 @@ try {
   assert.equal(noJs.url(), "http://127.0.0.1:3000/");
   await noJsContext.close();
   assert.deepEqual(errors, []);
-  const result = "Production server: homepage, medication, catalogue and founder pages return HTTP 200, one h1, no desktop overflow; mobile menu opens; hydrated form completes without a POST; form submission is disabled without JavaScript and Enter does not navigate; no browser runtime errors.";
+  const result = "Production server: homepage, medication, catalogue and founder pages return HTTP 200, one h1, no desktop overflow; mobile menu opens; hydrated form sends one mocked POST; form submission is disabled without JavaScript and Enter does not navigate; no browser runtime errors.";
   await fs.writeFile("qa/production-smoke.txt", result + "\n");
   console.log(result);
 } finally {

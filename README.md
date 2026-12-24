@@ -1,6 +1,6 @@
 # Paediatric Training Solutions — Phase 1
 
-A local, standalone Next.js prototype for private review. It preserves the original logo, purple palette, website imagery and verified source content. It has no connection to the production website, Wix account, booking system, email delivery, analytics or CRM.
+A local, standalone Next.js prototype for private review. It preserves the original logo, purple palette, website imagery and verified source content. It has no connection to the production website, Wix account, booking system, analytics or CRM.
 
 ## Run locally
 
@@ -32,7 +32,13 @@ The dev and production servers use the same port; stop one before starting the o
 - `/training/anaphylaxis`, `/training/epilepsy-awareness`, `/training/enteral-feeding`, `/training/asthma-awareness`: explicitly labelled course previews. No invented clinical descriptions.
 - Consultancy and contact navigation lead to working homepage sections. Other catalogue subjects lead to the enquiry section with clear enquiry labels.
 
-The form validates required fields and email format, focuses the first invalid field, and displays an explicit demonstration state. It makes no submission request, stores no data and clears input after a valid demonstration. Use sample details. The email links open the user's email client; they do not send anything automatically.
+### Website enquiries
+
+The homepage and Contact page share one form. Booking and consultancy links use the same Contact page. POST /api/enquiry sends via Resend with the validated visitor email as Reply-To. Configure RESEND_API_KEY, ENQUIRY_FROM_EMAIL (verified company domain) and ENQUIRY_TO_EMAIL (info@paediatrictrainingsolutions.co.uk) as server-only secrets. Without them, valid requests fail closed. A successful response means provider acceptance. It does not confirm delivery or reserve a training place.
+
+Keep the Vercel project firewall rule “Enquiry submissions” enabled. It applies a fixed window of five requests per IP per minute to paths beginning /api/enquiry across function instances. Local servers do not have this edge protection. Resend deduplicates identical submissions for 24 hours. No patient details should be entered. Enquiries are processed by Resend and the business mailbox.
+
+Run npm run test:enquiries with Node 24 for mocked transport tests. Browser tests intercept mail submissions. A manual production test with a message beginning [TEST] sends a real labelled email and requests its delivery status in the background. Only the status is logged. A send-only key requires checking the Resend dashboard for delivery.
 
 The prototype includes `noindex, nofollow` metadata. This is an indexing preference, not authentication. Keep any future review hosting private.
 
@@ -69,7 +75,7 @@ npm run qa:browser
 npm run qa:a11y
 ```
 
-The scripts use the locally installed Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Adjust `executablePath` in the two scripts if Chrome is installed elsewhere. `QA_URL` can override the default local URL. Browser screenshots and results are written under `qa/`. The scripts verify responsive overflow, page routes, images, mobile menu/Escape, required-field and email validation, demonstration submission, cleared values and browser storage. Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on representative desktop/mobile pages. Automated checks do not replace a manual accessibility audit.
+The scripts use the locally installed Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Adjust `executablePath` in the two scripts if Chrome is installed elsewhere. `QA_URL` can override the default local URL. Browser screenshots and results are written under `qa/`. The scripts verify responsive overflow, page routes, images, mobile menu/Escape, required-field and email validation, mocked enquiry submission, cleared values and browser storage. Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on representative desktop/mobile pages. Automated checks do not replace a manual accessibility audit.
 
 ## Client deployment
 
