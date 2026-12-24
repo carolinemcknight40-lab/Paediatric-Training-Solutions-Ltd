@@ -38,7 +38,7 @@ The homepage and Contact page share one form. Booking and consultancy links use 
 
 Keep the Vercel project firewall rule “Enquiry submissions” enabled. It applies a fixed window of five requests per IP per minute to paths beginning /api/enquiry across function instances. Local servers do not have this edge protection. Resend deduplicates identical submissions for 24 hours. No patient details should be entered. Enquiries are processed by Resend and the business mailbox.
 
-Run npm run test:enquiries with Node 24 for mocked transport tests. Browser tests intercept mail submissions. A manual production test with a message beginning [TEST] sends a real labelled email and requests its delivery status in the background. Only the status is logged. A send-only key requires checking the Resend dashboard for delivery.
+Run npm run test:enquiries with Node 24 for mocked transport tests. Browser tests intercept mail submissions. After Resend accepts the business email, the server sends a separate acknowledgement to the visitor. Replies go to the business inbox. The acknowledgement excludes submitted details and uses a separate duplicate-prevention key. Only use an authorised test mailbox when testing live, because the visitor will receive an email too. A manual production test with a message beginning [TEST] sends a real labelled email and requests its delivery status in the background. Only the status is logged. A send-only key requires checking the Resend dashboard for delivery.
 
 The prototype includes `noindex, nofollow` metadata. This is an indexing preference, not authentication. Keep any future review hosting private.
 

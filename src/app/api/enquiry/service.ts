@@ -76,25 +76,60 @@ function template(fields: Fields) {
   return { subject, text, html };
 }
 
+// Keep visitor-facing content fixed so the form cannot forward arbitrary text or patient details.
+async function sendConfirmation(client: Resend, from: string, to: string, key: string, test: boolean) {
+  const title = "Paediatric Training Solutions Ltd";
+  const subject = (test ? "[TEST] " : "") + "Thank you for contacting " + title;
+  const acknowledgement = "We’ve received your enquiry. Our team will review your message and get back to you.";
+  const followUp = "If you’d like to add anything, simply reply to this email. Please leave out patient information and sensitive medical details.";
+  const text = [subject, acknowledgement, followUp, title, destination].join("\n\n");
+  const html = `<div lang="en" style="max-width:600px;margin:auto;font:16px/1.5 Arial,sans-serif;color:#302638;background:#f8f5fc">
+    <div style="padding:24px;background:#513372;color:white">${title}
+      <h1 style="margin:6px 0 0;font:28px Georgia,serif">Thank you for getting in touch</h1>
+    </div>
+    <div style="padding:24px">
+      <p style="margin:0 0 16px">${acknowledgement}</p>
+      <p style="margin:0 0 24px">${followUp}</p>
+      <strong style="color:#513372">${title}</strong><br>
+      <a style="color:#513372;overflow-wrap:anywhere" href="mailto:${destination}">${destination}</a>
+    </div></div>`;
+
+  for (const delay of [0, 1500]) {
+    if (delay) await wait(delay);
+    try {
+      const { data, error } = await client.emails.send(
+        { from, to, replyTo: destination, subject, text, html },
+        { idempotencyKey: "confirmation-" + key },
+      );
+      if (data?.id) return data.id;
+      if (error?.statusCode && error.statusCode < 500 && error.statusCode !== 429) break;
+    } catch {
+      // A network failure can occur after acceptance. Reuse the key on retry.
+    }
+  }
+  console.warn("Enquiry confirmation could not be verified");
+}
+
 // Only operational tests request delivery telemetry. Never log messages, IDs or provider errors.
-async function checkDelivery(client: Resend, id: string) {
+async function checkDelivery(client: Resend, id: string, kind: "Enquiry" | "Confirmation") {
+  const label = kind + " test status";
   try {
     for (const delay of [2500, 5000, 9000]) {
       await wait(delay);
       const { data, error } = await client.emails.get(id);
       if (error) {
-        console.info("Enquiry test status unavailable", error.statusCode);
+        console.info(label, "unavailable", error.statusCode);
         return;
       }
       const status = data?.last_event;
       if (status && ["delivered", "bounced", "failed", "suppressed", "delivery_delayed", "opened", "clicked"].includes(status)) {
-        console.info("Enquiry test status", status);
+        console.info(label, status);
         return;
       }
     }
-    console.info("Enquiry test status pending");
+    console.info(label, "pending");
   } catch {
-    console.info("Enquiry test status unavailable");
+    console.info(label, "unavailable");
   }
 }
 
@@ -119,7 +154,16 @@ export async function handleEnquiry(request: Request, schedule: (fn: () => Promi
       { from, to, replyTo: fields.email, ...template(fields) }, { idempotencyKey },
     );
     if (error || !data?.id) return result(error?.statusCode === 429 ? 429 : 502);
-    if (fields.message.startsWith("[TEST]")) schedule(() => checkDelivery(client, data.id));
+    schedule(async () => {
+      const test = fields.message.startsWith("[TEST]");
+      const confirmationId = await sendConfirmation(client, from, fields.email, idempotencyKey, test);
+      if (test) {
+        await Promise.all([
+          checkDelivery(client, data.id, "Enquiry"),
+          confirmationId && checkDelivery(client, confirmationId, "Confirmation"),
+        ]);
+      }
+    });
     return result(202);
   } catch {
     return result(502);
