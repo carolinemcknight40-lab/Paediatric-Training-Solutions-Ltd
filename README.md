@@ -1,6 +1,6 @@
-# Paediatric Training Solutions — Phase 1
+# Paediatric Training Solutions
 
-A local, standalone Next.js prototype for private review. It preserves the original logo, purple palette, website imagery and verified source content. It has no connection to the production website, Wix account, booking system, analytics or CRM.
+Next.js website for Paediatric Training Solutions Ltd.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ Keep the Vercel project firewall rule “Enquiry submissions” enabled. It appl
 
 Run npm run test:enquiries with Node 24 for mocked transport tests. Browser tests intercept mail submissions. After Resend accepts the business email, the server sends a separate acknowledgement to the visitor. Replies go to the business inbox. The acknowledgement excludes submitted details and uses a separate duplicate-prevention key. Only use an authorised test mailbox when testing live, because the visitor will receive an email too. A manual production test with a message beginning [TEST] sends a real labelled email and requests its delivery status in the background. Only the status is logged. A send-only key requires checking the Resend dashboard for delivery.
 
-The prototype includes `noindex, nofollow` metadata. This is an indexing preference, not authentication. Keep any future review hosting private.
+Production pages allow indexing. Preview and local builds use noindex, nofollow and disallow crawling.
 
 ## Design and maintenance
 
@@ -64,7 +64,7 @@ Purple `#7952A3`, soft lavender surfaces, sage and butter accents, dark plum tex
 - [Phase 2 recommendations](docs/phase-2-recommendations.md)
 - [Screenshots](qa/screenshots/)
 
-Important source findings: the supplied `/contact-us` is a 404; the current site uses `/contact`. Direct retrieval of Medication Management returned a revised live page while the search index returned an older archive. The prototype uses the live page. Accreditation is individual to Caroline, not an organisation or course endorsement. Source imagery provenance needs owner confirmation before public launch.
+Important source findings: the supplied `/contact-us` is a 404; the current site uses `/contact`. Direct retrieval of Medication Management returned a revised live page while the search index returned an older archive. Course content uses the live page. Accreditation is individual to Caroline, not an organisation or course endorsement. Source imagery provenance needs owner confirmation before public launch.
 
 ## Repeat browser checks
 
@@ -83,7 +83,7 @@ The sole Git remote, `origin`, is [Caroline’s repository](https://github.com/c
 
 After verifying the GitHub push, import this repository into a Vercel project owned by Caroline’s authorised account. Use `main` as the production branch, the repository root as the root directory, the Next.js framework preset, `npm ci` to install dependencies, and `npm run build` to build. Leave the output directory at the Next.js default. Do not link a project in another account.
 
-There is no checked-in Vercel project or organisation identifier. Link the CLI only after confirming access to Caroline’s workspace. Canonical URLs and sitemap entries use `SITE_URL` when explicitly set; otherwise they use Vercel’s production project hostname, then the deployment hostname. Local builds fall back to `http://localhost:3000`. Set `SITE_URL` to the approved HTTPS production URL if needed and rebuild after changing it.
+There is no checked-in Vercel project or organisation identifier. Link the CLI only after confirming access to Caroline’s workspace. Canonical and sitemap URLs default to https://www.paediatrictrainingsolutions.co.uk/ and support an explicit SITE_URL override.
 
 Restore `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` securely in the new project’s Production environment. Neither value is stored in this repository. Keep raw `image-assets/` originals, local QA captures, credentials and generated build files excluded. Git retains only the image inventory from the private library; deployment excludes the entire library.
 

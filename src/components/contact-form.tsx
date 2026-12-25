@@ -126,7 +126,7 @@ export function ContactForm() {
   );
   return (
     <form ref={formRef} method="post" aria-busy={pending} noValidate onSubmit={submit} className="contact-form">
-      <div className="prototype-notice">
+      <div className="privacy-notice">
         <Info size={19} aria-hidden="true" />
         <p>
           <strong>Privacy</strong> · Please do not include patient information or sensitive medical details.
@@ -191,7 +191,7 @@ export function ContactForm() {
           </p>
         )}
       </div>
-      <noscript><p className="prototype-notice">JavaScript is required to send an enquiry. You can also email us directly.</p></noscript>
+      <noscript><p className="privacy-notice">JavaScript is required to send an enquiry. You can also email us directly.</p></noscript>
       {failure && <p role="alert" className="field-error">{failure}</p>}
       <button type="submit" className="button button-primary" disabled={!ready || pending}>
         {pending ? "Sending…" : "Send Enquiry"}

@@ -64,19 +64,28 @@ export function Header() {
       window.removeEventListener("popstate", close);
     };
   }, []);
+  useEffect(() => {
+    if (!open && !active) return;
+    // Touch in WebKit can leave keyboard focus on the document body.
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (active) {
+        root.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"][data-disclosure]')?.focus();
+        setActive("");
+      } else {
+        toggle.current?.focus();
+        setOpen(false);
+      }
+    }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open, active]);
   return (
     <header ref={root} className={styles.header} data-scrolled={scrolled}
       onBlur={event => {
         // A touch tap can blur focus without transferring it before the click.
         if (open && !event.relatedTarget) return;
         if (!event.currentTarget.contains(event.relatedTarget)) close();
-      }}
-      onKeyDown={event => {
-        if (event.key !== "Escape") return;
-        if (active) {
-          root.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"][data-disclosure]')?.focus();
-          setActive("");
-        } else if (open) { toggle.current?.focus(); close(); }
       }}>
       <div className={`container ${styles.shell}`}>
         <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>

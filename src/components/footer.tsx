@@ -109,7 +109,6 @@ export function Footer() {
       <div className={`container ${styles.bottom}`}>
         <p>© 2026 Paediatric Training Solutions Ltd. All rights reserved.</p>
         <Link href="/#google-reviews-privacy">Google Reviews Privacy & Terms</Link>
-        <p>Private review prototype</p>
       </div>
     </footer>
   );

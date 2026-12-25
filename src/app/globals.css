@@ -1037,7 +1037,7 @@ textarea:focus-visible {
   color: #796584;
   font-style: italic;
 }
-.prototype-notice {
+.privacy-notice {
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -1047,16 +1047,16 @@ textarea:focus-visible {
   padding: 13px 15px;
   margin-bottom: 18px;
 }
-.prototype-notice svg {
+.privacy-notice svg {
   flex-shrink: 0;
   margin-top: 2px;
   color: #7f6391;
 }
-.prototype-notice p {
+.privacy-notice p {
   font-size: 10px;
   line-height: 1.8;
 }
-.prototype-notice strong {
+.privacy-notice strong {
   font-weight: 600;
   color: #51405e;
 }
@@ -2558,7 +2558,7 @@ textarea:focus-visible {
 .callback legend {
   font-size: 12px;
 }
-.prototype-notice p {
+.privacy-notice p {
   font-size: 11px;
 }
 .accreditation img {
@@ -2654,7 +2654,7 @@ textarea:focus-visible {
   .contact-copy > p:not(.eyebrow) {
     font-size: 14px;
   }
-  .prototype-notice p {
+  .privacy-notice p {
     font-size: 12px;
   }
   .required-note {
@@ -3025,9 +3025,9 @@ textarea:focus-visible {
 .contact-email small { font-size: .78rem; }
 .contact-aside { margin-top: 10px; }
 .contact-aside p { font: italic 16px/1.55 var(--serif); color: var(--muted); }
-.prototype-notice { gap: 7px; padding: 7px 10px; margin-bottom: 8px; }
-.prototype-notice svg { width: 16px; height: 16px; }
-.prototype-notice p, .required-note, .field-error { font-size: .85rem; line-height: 1.45; }
+.privacy-notice { gap: 7px; padding: 7px 10px; margin-bottom: 8px; }
+.privacy-notice svg { width: 16px; height: 16px; }
+.privacy-notice p, .required-note, .field-error { font-size: .85rem; line-height: 1.45; }
 .required-note { margin-bottom: 8px; }
 .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-bottom: 8px; }
 .form-field { gap: 4px; margin-bottom: 10px; }

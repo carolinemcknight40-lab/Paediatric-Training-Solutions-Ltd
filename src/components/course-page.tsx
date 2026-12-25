@@ -1,3 +1,4 @@
+import { StructuredData } from "./structured-data";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
@@ -96,14 +97,10 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           <div className={styles.courseEnquiry}>
             <h2>Discuss your <em>training needs.</em></h2>
             <ButtonLink href="/contact">Enquire About Training</ButtonLink>
-            <p>
-              <a className="text-link" href={`https://www.paediatrictrainingsolutions.co.uk/${slug}`}>
-                View the original course information
-              </a>
-            </p>
           </div>
         </div>
       </div>
+      <StructuredData course={course} />
     </main>
   );
 }
